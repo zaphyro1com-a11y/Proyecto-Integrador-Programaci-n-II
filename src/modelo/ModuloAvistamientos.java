@@ -2,25 +2,31 @@ package modelo;
 
 // Responsable de la clase y sus metodos: Gabriel Rivera.
 // Modulo 2: registro, consulta y revision de avistamientos.
+import javax.swing.*;
 import java.util.Scanner;
+
 public class ModuloAvistamientos {
     private Avistamiento[] avistamientos = new Avistamiento[100];
     private int cantidad = 0;
     public void menu(Scanner teclado, ModuloCasos casos) {
         int opcion = 0;
-        while (opcion != 4) {
+        while (opcion != 6) {
             System.out.println("\n--- MODULO 2: AVISTAMIENTOS ---");
             System.out.println("Responsable: Gabriel Rivera");
             System.out.println("1. Registrar avistamiento");
             System.out.println("2. Consultar avistamientos");
             System.out.println("3. Revisar avistamiento");
-            System.out.println("4. Volver al menu principal");
+            System.out.println("4. Descartar Casos Duplicados");
+            System.out.println("5. Limpiar/Eliminar Casos Descartados");
+            System.out.println("6. Volver al menu principal");
             opcion = Entrada.numero(teclado, "Opcion: ");
             switch (opcion) {
                 case 1: registrar(teclado, casos); break;
                 case 2: consultar(); break;
                 case 3: revisar(teclado); break;
-                case 4: break;
+                case 4: descartarDuplicados(teclado);break;
+                case 5: limpiarDescartados();break;
+                case 6: break;
                 default: System.out.println("Opcion incorrecta.");
             }
         }
@@ -59,7 +65,71 @@ public class ModuloAvistamientos {
         else { System.out.println("Opcion incorrecta."); return; }
         System.out.println("Avistamiento actualizado.");
     }
+
+    public void descartarDuplicados(Scanner teclado){
+        int codigoCaso = Entrada.numero(teclado, "Codigo del caso que desea revisar: ");
+        int descartados = 0;
+
+        for (Avistamiento base : avistamientos) {
+            if (base == null
+                    || base.getCodigoCaso() != codigoCaso
+                    || base.getEstado().equalsIgnoreCase("Descartado"))
+                continue;
+
+            for (Avistamiento candidato : avistamientos) {
+                if (candidato == null
+                        || base == candidato
+                        || candidato.getCodigoCaso() != codigoCaso
+                        || candidato.getEstado().equalsIgnoreCase("Descartado")) {
+                    continue;
+                }
+
+                if (base.getFecha().equalsIgnoreCase(candidato.getFecha())
+                        && base.getLugar().equalsIgnoreCase(candidato.getLugar())) {
+                    candidato.setEstado("Descartado");
+                    descartados++;
+                    JOptionPane.showMessageDialog(null, "Reporte Duplicado Detectado\nCodigo: " + candidato.getCodigo());
+                }
+            }
+        }
+
+        if (descartados == 0)
+            System.out.println("No existen reportes duplicados\n");
+        else
+            System.out.println("Total de casos duplicados: " + descartados);
+
+    }
+
+    public void limpiarDescartados(){
+        if (cantidad == 0)
+            return;
+
+        int eliminados = 0;
+        int i = 0;
+
+        while (i < cantidad) {
+            if (avistamientos[i] != null
+                && avistamientos[i].getEstado().equalsIgnoreCase("Descartado")) {
+
+                for (int j = i; j < cantidad - 1; j++) {
+                    avistamientos[j] = avistamientos[j + 1];
+                }
+                avistamientos[cantidad - 1] = null;
+                cantidad--;
+                eliminados++;
+            } else {
+                i++;
+            }
+        }
+
+        if (eliminados == 0)
+            JOptionPane.showMessageDialog(null, "No habia avistamientos descartados para eliminar");
+        else
+            JOptionPane.showMessageDialog(null, "Avistamientos descartados eliminados: " + eliminados);
+    }
+
     public int getCantidad() { return cantidad; }
+
     public Avistamiento obtener(int posicion) {
         if (posicion >= 0 && posicion < cantidad) return avistamientos[posicion];
         return null;

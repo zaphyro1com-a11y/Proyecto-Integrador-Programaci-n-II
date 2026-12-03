@@ -13,6 +13,7 @@ public class Caso extends Persona {
     private String provincia;
     private String estado;
     private String motivoUltimaActualizacion;
+    private int codigoCaso;
 
     // Constructor de Caso. super llama al constructor de Persona.
     public Caso(int codigo, String nombre, int edad, String caracteristicas,

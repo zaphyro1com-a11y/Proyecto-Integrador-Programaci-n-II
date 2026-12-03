@@ -28,6 +28,13 @@ public class Avistamiento {
     public int getCodigo() { return codigo; }
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+    public int getCodigoCaso() {return codigoCaso;}
+    public String getFecha() {
+        return fecha;
+    }
+    public String getLugar() {
+        return lugar;
+    }
 
     public void mostrarAvistamiento() {
         System.out.println("Codigo reporte: " + codigo);
