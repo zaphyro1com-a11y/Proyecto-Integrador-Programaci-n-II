@@ -166,9 +166,6 @@ public class ModuloCasos {
         int opcion = teclado.nextInt();
         teclado.nextLine();
 
-        System.out.print("Motivo del cambio: ");
-        String motivo = teclado.nextLine();
-
         if (opcion == 1) {
             // Comprobar que el caso no esté ya abierto antes de cambiarlo
             if (caso.getEstado().equals("Abierto")) {
@@ -207,7 +204,29 @@ public class ModuloCasos {
             return;
         }
 
-        System.out.println("Estado actualizado. Motivo registrado: " + motivo);
+        System.out.print("Motivo del cambio: ");
+        System.out.println("1. Encontrado");
+        System.out.println("2. Fallido");
+        System.out.println("3. Motivo personalizado");
+        opcion = teclado.nextInt();
+
+        if (opcion == 1) {
+            caso.setMotivoUltimaActualizacion("Encontrado");
+
+        } else if (opcion == 2) {
+            caso.setMotivoUltimaActualizacion("Fallido");
+
+        } else if (opcion == 3) {
+            System.out.print("Ingrese el motivo personalizado: ");
+            String motivoPersonalizado = teclado.nextLine();
+            caso.setMotivoUltimaActualizacion(motivoPersonalizado);
+
+        } else {
+            System.out.println("Opcion de motivo incorrecta.");
+            return;
+        }
+
+        System.out.println("Estado actualizado. Motivo registrado: " + caso.getMotivoUltimaActualizacion());
     }
 
     //? RF03: Busca un caso usando su codigo. Devuelve el Caso
@@ -262,6 +281,7 @@ public class ModuloCasos {
         int enSeguimiento = 0;
         int cerrados = 0;
 
+        // Contar los casos por estado
         for (int i = 0; i < cantidad; i++) {
             String estado = casos[i].getEstado();
             if (estado.equalsIgnoreCase("Abierto")) abiertos++;
