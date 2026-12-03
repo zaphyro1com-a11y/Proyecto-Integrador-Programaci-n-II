@@ -12,6 +12,7 @@ public class Caso extends Persona {
     private String contactoFamiliar;
     private String provincia;
     private String estado;
+    private String motivoUltimaActualizacion;
 
     // Constructor de Caso. super llama al constructor de Persona.
     public Caso(int codigo, String nombre, int edad, String caracteristicas,
@@ -25,6 +26,7 @@ public class Caso extends Persona {
         this.contactoFamiliar = contactoFamiliar;
         this.provincia = provincia;
         this.estado = "Abierto";
+        this.motivoUltimaActualizacion = "";
     }
 
     public int getCodigo() { return codigo; }
@@ -34,9 +36,14 @@ public class Caso extends Persona {
     public String getLugar() { return lugar; }
     public String getProvincia() { return provincia; }
     public String getEstado() { return estado; }
+    public String getMotivoUltimaActualizacion() { return motivoUltimaActualizacion; }
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public void setMotivoUltimaActualizacion(String motivo) {
+        this.motivoUltimaActualizacion = motivo;
     }
 
     // Muestra la información completa del caso.
@@ -50,5 +57,8 @@ public class Caso extends Persona {
         System.out.println("Contacto familiar: " + contactoFamiliar);
         System.out.println("Provincia: " + provincia);
         System.out.println("Estado: " + estado);
+        if (!motivoUltimaActualizacion.isEmpty()) {
+            System.out.println("Motivo de la ultima actualizacion: " + motivoUltimaActualizacion);
+        }
     }
 }
