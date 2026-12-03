@@ -284,20 +284,61 @@ public class ModuloCasos {
         int abiertos = 0;
         int enSeguimiento = 0;
         int cerrados = 0;
+        int exitos = 0;
+        int fallidos = 0;
 
-        // Contar los casos por estado
+        //* Obtener datos de los casos y contarlos por estado y motivo
         for (int i = 0; i < cantidad; i++) {
             String estado = casos[i].getEstado();
             if (estado.equalsIgnoreCase("Abierto")) abiertos++;
             else if (estado.equalsIgnoreCase("En seguimiento")) enSeguimiento++;
-            else if (estado.equalsIgnoreCase("Cerrado")) cerrados++;
+            else if (estado.equalsIgnoreCase("Cerrado")) {
+                cerrados++;
+                if (casos[i].getMotivoUltimaActualizacion().equalsIgnoreCase("Encontrado")) {
+                    exitos++;
+                } else if (casos[i].getMotivoUltimaActualizacion().equalsIgnoreCase("Fallido")) {
+                    fallidos++;
+                }
+            }
         }
+
+        //* Calcular porcentajes
+        double porcentajeAbiertos = (double) abiertos * 100 / cantidad;
+        double porcentajeEnSeguimiento = (double) enSeguimiento * 100 / cantidad;
+        double porcentajeCerrados = (double) cerrados * 100 / cantidad;
+        double porcentajeExitosos = (double) exitos * 100 / cantidad;
+        double porcentajeFallidos = (double) fallidos * 100 / cantidad;
+
+        //* Analisis probabilistico
+        //? probabilidad de que un caso al azar este abierto, cerrado o en seguimiento.
+        double probabilidadCasoAbierto = (double) abiertos / cantidad * 100;
+        double probabilidadCasoCerrado = (double) cerrados / cantidad * 100;
+        double probabilidadCasoEnSeguimiento = (double) enSeguimiento / cantidad * 100;
+
+        //? probabilidad de que un caso cerrado sea exitoso o fallido.
+        double probabilidadCierreYExito = (double) exitos/(exitos + fallidos) * 100;
+        double probabilidadCierreYFallo = 100 - probabilidadCierreYExito;
+
+        //? probabilidad de que un caso en seguimiento se cierre exitosamente o falle.
+        //! En desarrollo
+        // hace falta crear un registro historico de los datos en seguimiento que hayan terminado en un cierre exitoso.
+
 
         System.out.println("\n--- ESTADISTICAS DE CASOS ---");
         System.out.println("Total de casos: " + cantidad);
         System.out.println("- Abiertos: " + abiertos);
         System.out.println("- En seguimiento: " + enSeguimiento);
         System.out.println("- Cerrados: " + cerrados);
+        System.out.println("- Exitosos: " + exitos);
+        System.out.println("- Fallidos: " + fallidos);
+        System.out.println("\n--- PORCENTAJES ---");
+        System.out.printf("- Porcentaje de casos abiertos: %.2f%%\n", porcentajeAbiertos);
+        System.out.printf("- Porcentaje de casos en seguimiento: %.2f%%\n", porcentajeEnSeguimiento);
+        System.out.printf("- Porcentaje de casos cerrados: %.2f%%\n", porcentajeCerrados);
+        System.out.printf("- Porcentaje de casos exitosos: %.2f%%\n", porcentajeExitosos);
+        System.out.printf("- Porcentaje de casos fallidos: %.2f%%\n", porcentajeFallidos);
+        //System.out.println("\n--- ANALISIS PROBABILISTICO ---");
+
     }
 
     //? RF04: Detecta casos abiertos o en seguimiento con mas de 30 dias de antiguedad.
