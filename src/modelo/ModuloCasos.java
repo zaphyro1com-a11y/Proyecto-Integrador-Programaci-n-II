@@ -159,6 +159,8 @@ public class ModuloCasos {
             return;
         }
 
+        System.out.println("\n--- NUEVO ESTADO ---");
+        System.out.println("Estado actual: " + caso.getEstado());
         System.out.println("1. Abierto");
         System.out.println("2. En seguimiento");
         System.out.println("3. Cerrado");
@@ -204,11 +206,13 @@ public class ModuloCasos {
             return;
         }
 
-        System.out.print("Motivo del cambio: ");
+        System.out.println("Motivo del cambio: ");
         System.out.println("1. Encontrado");
         System.out.println("2. Fallido");
         System.out.println("3. Motivo personalizado");
+        System.out.print("Seleccione una opcion: ");
         opcion = teclado.nextInt();
+        teclado.nextLine();
 
         if (opcion == 1) {
             caso.setMotivoUltimaActualizacion("Encontrado");
