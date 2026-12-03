@@ -31,15 +31,16 @@ public class ModuloCasos {
     //! Temporal, para pruebas en terminal //
     public void menu(Scanner teclado) {
         int opcion = 0;
-        while (opcion != 6) {
+        while (opcion != 7) {
             System.out.println("\n--- MODULO 1: CASOS ---");
             System.out.println("Responsable: Leonardo Flores Gaona");
             System.out.println("1. Registrar caso");
             System.out.println("2. Consultar casos");
             System.out.println("3. Actualizar estado");
-            System.out.println("4. Buscar casos (Filtros avanzados)");
-            System.out.println("5. Ver estadisticas y alertas de casos criticos");
-            System.out.println("6. Volver al menu principal");
+            System.out.println("4. Buscar casos");
+            System.out.println("5. Ver estadisticas de casos");
+            System.out.println("6. Ver alertas de casos criticos");
+            System.out.println("7. Volver al menu principal");
             System.out.print("Opcion: ");
             opcion = teclado.nextInt();
             teclado.nextLine();
@@ -49,8 +50,9 @@ public class ModuloCasos {
                 case 2: consultarCasos(); break;
                 case 3: actualizarEstado(teclado); break;
                 case 4: menuBusquedaAvanzada(teclado); break;
-                case 5: mostrarEstadisticasYAlertas(); break;
-                case 6: break;
+                case 5: mostrarEstadisticas(); break;
+                case 6: mostrarAlertas(); break;
+                case 7: break;
                 default: System.out.println("Opcion incorrecta.");
             }
         }
@@ -58,9 +60,17 @@ public class ModuloCasos {
 
     //! Temporal, submenu para gestionar las opciones de busqueda.
     private void menuBusquedaAvanzada(Scanner teclado) {
+
+        // Comprobar si hay casos registrados antes de mostrar el menu de busqueda
+        if (cantidad == 0) {
+            System.out.println("Todavia no existen casos registrados. No se puede realizar busqueda.");
+            return;
+        }
+
         System.out.println("\n--- FILTROS DE BUSQUEDA AVANZADA ---");
         System.out.println("1. Buscar por Provincia");
         System.out.println("2. Buscar por Estado y Provincia");
+        System.out.println("3. Buscar por Codigo");
         System.out.print("Seleccione una opcion: ");
         int op = teclado.nextInt();
         teclado.nextLine();
@@ -69,12 +79,20 @@ public class ModuloCasos {
             System.out.print("Ingrese la provincia: ");
             String prov = teclado.nextLine();
             buscarCasos(prov);
+
         } else if (op == 2) {
             System.out.print("Ingrese el estado (Abierto / En seguimiento / Cerrado): ");
             String est = teclado.nextLine();
             System.out.print("Ingrese la provincia: ");
             String prov = teclado.nextLine();
             buscarCasos(est, prov);
+
+        } else if (op == 3) {
+            System.out.print("Ingrese el codigo del caso: ");
+            int codigo = teclado.nextInt();
+            teclado.nextLine();
+            buscarCaso(codigo);
+
         } else {
             System.out.println("Opcion no valida.");
         }
@@ -82,6 +100,7 @@ public class ModuloCasos {
 
     //? RF01: solicita los datos y crea un objeto Caso.
     private void registrarCaso(Scanner teclado) {
+
         if (cantidad == casos.length) {
             System.out.println("No hay espacio para mas casos.");
             return;
@@ -150,9 +169,31 @@ public class ModuloCasos {
         System.out.print("Motivo del cambio: ");
         String motivo = teclado.nextLine();
 
-        if (opcion == 1) caso.setEstado("Abierto");
-        else if (opcion == 2) caso.setEstado("En seguimiento");
-        else if (opcion == 3) {
+        if (opcion == 1) {
+            // Comprobar que el caso no esté ya abierto antes de cambiarlo
+            if (caso.getEstado().equals("Abierto")) {
+                System.out.println("El caso ya está en estado 'Abierto'. No se realizaron cambios.");
+                return;
+            }
+
+            caso.setEstado("Abierto");
+
+        } else if (opcion == 2) {
+            // Comprobar que el caso no esté ya en seguimiento antes de cambiarlo
+            if (caso.getEstado().equals("En seguimiento")) {
+                System.out.println("El caso ya está en estado 'En seguimiento'. No se realizaron cambios.");
+                return;
+            }
+            caso.setEstado("En seguimiento");
+
+        } else if (opcion == 3) {
+
+            // Comprobar que el caso no esté ya cerrado antes de cambiarlo
+            if (caso.getEstado().equals("Cerrado")) {
+                System.out.println("El caso ya está en estado 'Cerrado'. No se realizaron cambios.");
+                return;
+            }
+
             System.out.print("¿El respaldo fue revisado por personal autorizado? (si/no): ");
             String respaldo = teclado.nextLine();
             if (!respaldo.equalsIgnoreCase("si")) {
@@ -161,6 +202,7 @@ public class ModuloCasos {
             }
             caso.setEstado("Cerrado");
         } else {
+
             System.out.println("Estado incorrecto.");
             return;
         }
@@ -168,7 +210,7 @@ public class ModuloCasos {
         System.out.println("Estado actualizado. Motivo registrado: " + motivo);
     }
 
-    //? RF03: Busca un caso usando su codigo.
+    //? RF03: Busca un caso usando su codigo. Devuelve el Caso
     public Caso buscarCaso(int codigo) {
         for (int i = 0; i < cantidad; i++) {
             if (casos[i].getCodigo() == codigo) {
@@ -178,7 +220,7 @@ public class ModuloCasos {
         return null;
     }
 
-    //? RF03: Busca un caso por provincia.
+    //? RF03: Busca un caso por provincia. Los muestra en pantalla.
     public void buscarCasos(String provinciaBuscada) {
         boolean encontrado = false;
         System.out.println("\n--- RESULTADOS PARA PROVINCIA: " + provinciaBuscada + " ---");
@@ -193,7 +235,7 @@ public class ModuloCasos {
         }
     }
 
-    //? RF03: Busca un caso por estado y provincia.
+    //? RF03: Busca un caso por estado y provincia. Los muestra en pantalla.
     public void buscarCasos(String estadoBuscado, String provinciaBuscada) {
         boolean encontrado = false;
         System.out.println("\n--- RESULTADOS PARA ESTADO: " + estadoBuscado + " Y PROVINCIA: " + provinciaBuscada + " ---");
@@ -209,8 +251,8 @@ public class ModuloCasos {
         }
     }
 
-    //? RF04: Muestra estadisticas generales y detecta casos criticos abiertos por mas de 30 dias.
-    public void mostrarEstadisticasYAlertas() {
+    //? RF04: Muestra las estadisticas generales de los casos.
+    public void mostrarEstadisticas() {
         if (cantidad == 0) {
             System.out.println("No hay casos registrados para generar estadisticas.");
             return;
@@ -219,34 +261,53 @@ public class ModuloCasos {
         int abiertos = 0;
         int enSeguimiento = 0;
         int cerrados = 0;
-        LocalDate hoy = LocalDate.now();
 
-        System.out.println("\n--- ESTADISTICAS Y ALERTAS DEL SISTEMA ---");
         for (int i = 0; i < cantidad; i++) {
-            String est = casos[i].getEstado();
-            if (est.equalsIgnoreCase("Abierto")) abiertos++;
-            else if (est.equalsIgnoreCase("En seguimiento")) enSeguimiento++;
-            else if (est.equalsIgnoreCase("Cerrado")) cerrados++;
-
-            // Alerta de casos abiertos/en seguimiento con mas de 30 dias de antiguedad
-            if (!est.equalsIgnoreCase("Cerrado")) {
-                try {
-                    LocalDate fechaDesap = LocalDate.parse(casos[i].getFechaDesaparicion());
-                    long diasTranscurridos = ChronoUnit.DAYS.between(fechaDesap, hoy);
-                    if (diasTranscurridos > 30) {
-                        System.out.println("[ALERTA] Caso Critico Prolongado (Codigo: " + casos[i].getCodigo() + 
-                                           ") - " + diasTranscurridos + " dias sin resolver.");
-                    }
-                } catch (Exception e) {
-                    // Si el formato de fecha ingresado no es AAAA-MM-DD exacto, evita detener el programa
-                }
-            }
+            String estado = casos[i].getEstado();
+            if (estado.equalsIgnoreCase("Abierto")) abiertos++;
+            else if (estado.equalsIgnoreCase("En seguimiento")) enSeguimiento++;
+            else if (estado.equalsIgnoreCase("Cerrado")) cerrados++;
         }
 
+        System.out.println("\n--- ESTADISTICAS DE CASOS ---");
         System.out.println("Total de casos: " + cantidad);
         System.out.println("- Abiertos: " + abiertos);
         System.out.println("- En seguimiento: " + enSeguimiento);
         System.out.println("- Cerrados: " + cerrados);
+    }
+
+    //? RF04: Detecta casos abiertos o en seguimiento con mas de 30 dias de antiguedad.
+    public void mostrarAlertas() {
+        if (cantidad == 0) {
+            System.out.println("No hay casos registrados para generar alertas.");
+            return;
+        }
+
+        LocalDate hoy = LocalDate.now();
+        boolean hayAlertas = false;
+
+        System.out.println("\n--- ALERTAS DE CASOS CRITICOS ---");
+        for (int i = 0; i < cantidad; i++) {
+            String estado = casos[i].getEstado();
+
+            if (!estado.equalsIgnoreCase("Cerrado")) {
+                try {
+                    LocalDate fechaDesaparicion = LocalDate.parse(casos[i].getFechaDesaparicion());
+                    long diasTranscurridos = ChronoUnit.DAYS.between(fechaDesaparicion, hoy);
+                    if (diasTranscurridos > 30) {
+                        System.out.println("[ALERTA] Caso Critico Prolongado (Codigo: " + casos[i].getCodigo() +
+                                           ") - " + diasTranscurridos + " dias sin resolver.");
+                        hayAlertas = true;
+                    }
+                } catch (Exception e) {
+                    // Si el formato de fecha no es AAAA-MM-DD exacto, no se genera una alerta.
+                }
+            }
+        }
+
+        if (!hayAlertas) {
+            System.out.println("No existen casos criticos prolongados.");
+        }
     }
 
     // Consulta cada caso por posicion

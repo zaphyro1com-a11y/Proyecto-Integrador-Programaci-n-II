@@ -19,6 +19,7 @@ public class Main {
         casos.conectarEvidencias(gestionEvidencias);
         
         int opcion = 0;
+        
         while (opcion != 6) {
             System.out.println("\n===== SISTEMA DE BUSQUEDA DE PERSONAS =====");
             System.out.println("1. Casos - Leonardo Flores Gaona");
