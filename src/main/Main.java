@@ -1,12 +1,14 @@
 package main;
 
 import modelo.*;
+import java.util.Scanner;
 
 // Responsable: integracion grupal de los cinco modulos.
 // Punto de entrada del Sistema de Gestion de Busqueda de Personas.
-import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
+
         Scanner teclado = new Scanner(System.in);
         ModuloCasos casos = new ModuloCasos();
         ModuloAvistamientos avistamientos = new ModuloAvistamientos();
@@ -15,6 +17,7 @@ public class Main {
         ModuloAcciones acciones = new ModuloAcciones();
         ModuloEstadisticas estadisticas = new ModuloEstadisticas();
         casos.conectarEvidencias(gestionEvidencias);
+        
         int opcion = 0;
         while (opcion != 6) {
             System.out.println("\n===== SISTEMA DE BUSQUEDA DE PERSONAS =====");
