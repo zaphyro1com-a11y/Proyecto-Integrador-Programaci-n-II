@@ -1,4 +1,4 @@
-package modelo;
+package modelo.busquedas;
 
 // ======================================================
 // CLASE ACCION DE BUSQUEDA

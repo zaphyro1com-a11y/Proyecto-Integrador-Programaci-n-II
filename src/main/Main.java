@@ -1,6 +1,13 @@
 package main;
 
-import modelo.*;
+import modelo.evidencias.GestionEvidencias;
+import modelo.utilidades.Entrada;
+import negocio.ModuloAcciones;
+import negocio.ModuloAvistamientos;
+import negocio.ModuloCasos;
+import negocio.ModuloEstadisticas;
+import negocio.ModuloEvidencias;
+
 import java.util.Scanner;
 
 // Responsable: integracion grupal de los cinco modulos.

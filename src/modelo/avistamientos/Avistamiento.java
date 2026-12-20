@@ -1,4 +1,4 @@
-package modelo;
+package modelo.avistamientos;
 // ======================================================
 // CLASE AVISTAMIENTO
 // Representa un reporte ciudadano relacionado con un caso.

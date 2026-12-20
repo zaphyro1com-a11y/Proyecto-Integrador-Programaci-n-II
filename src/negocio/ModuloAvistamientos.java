@@ -1,8 +1,12 @@
-package modelo;
+package negocio;
 
 // Responsable de la clase y sus metodos: Gabriel Rivera.
 // Modulo 2: registro, consulta y revision de avistamientos.
 import javax.swing.*;
+
+import modelo.avistamientos.Avistamiento;
+import modelo.utilidades.Entrada;
+
 import java.util.Scanner;
 
 public class ModuloAvistamientos {

@@ -1,8 +1,11 @@
-package modelo;
+package negocio;
 
 // Responsable de la clase y sus metodos: Rut Cuvi.
 // Modulo 5: estadisticas y reportes basicos.
 import java.util.Scanner;
+
+import modelo.evidencias.GestionEvidencias;
+import modelo.utilidades.Entrada;
 
 public class ModuloEstadisticas {
 

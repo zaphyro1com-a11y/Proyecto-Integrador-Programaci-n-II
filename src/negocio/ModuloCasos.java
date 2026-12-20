@@ -1,8 +1,11 @@
-package modelo;
+package negocio;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Scanner;
+
+import modelo.casos.Caso;
+import modelo.evidencias.GestionEvidencias;
 
 // ======================================================
 // MODULO 1: GESTION Y ESTADO DE CASOS

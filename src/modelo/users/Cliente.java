@@ -1,4 +1,4 @@
-package negocio;
+package modelo.users;
 
 import javax.swing.*;
 

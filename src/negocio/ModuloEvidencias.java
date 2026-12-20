@@ -1,8 +1,11 @@
-package modelo;
+package negocio;
 
 // Responsable de la clase y sus metodos: Sebastian Paredes Pacheco.
 // Modulo 3: RF05 registro y RF06 revision de evidencias.
 import java.util.Scanner;
+
+import modelo.evidencias.GestionEvidencias;
+import modelo.utilidades.Entrada;
 public class ModuloEvidencias {
     private GestionEvidencias gestion;
     public ModuloEvidencias(GestionEvidencias gestion) { this.gestion = gestion; }

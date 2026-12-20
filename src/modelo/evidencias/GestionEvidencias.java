@@ -1,5 +1,5 @@
 
-package modelo;
+package modelo.evidencias;
 
 // AUTOR: SEBASTIAN PAREDES PACHECO
 // MODULO 3: ORGANIZACION Y REVISION DE EVIDENCIAS

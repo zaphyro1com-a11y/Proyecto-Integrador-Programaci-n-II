@@ -1,8 +1,11 @@
-package modelo;
+package negocio;
 
 // Responsable de la clase y sus metodos: Matheo Cañarejo.
 // Modulo 4: seguimiento de acciones de busqueda.
 import java.util.Scanner;
+
+import modelo.busquedas.AccionBusqueda;
+import modelo.utilidades.Entrada;
 public class ModuloAcciones {
     private AccionBusqueda[] acciones = new AccionBusqueda[100];
     private int cantidad = 0;
