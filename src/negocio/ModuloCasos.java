@@ -14,7 +14,6 @@ import modelo.evidencias.GestionEvidencias;
 // RF02: Actualizar el estado del caso.
 // -- Agregados -----------------------------------------
 // RF03: Filtros de busqueda avanzados.
-// RF04: Estadisticas y alertas de casos criticos/prolongados.
 // ======================================================
 
 public class ModuloCasos {
@@ -31,76 +30,8 @@ public class ModuloCasos {
         siguienteCodigo = 1;
     }
 
-    //! Temporal, para pruebas en terminal //
-    public void menu(Scanner teclado) {
-        int opcion = 0;
-        while (opcion != 7) {
-            System.out.println("\n--- MODULO 1: CASOS ---");
-            System.out.println("Responsable: Leonardo Flores Gaona");
-            System.out.println("1. Registrar caso");
-            System.out.println("2. Consultar casos");
-            System.out.println("3. Actualizar estado");
-            System.out.println("4. Buscar casos");
-            System.out.println("5. Ver alertas de casos criticos");
-            System.out.println("6. Volver al menu principal");
-            System.out.print("Opcion: ");
-            opcion = teclado.nextInt();
-            teclado.nextLine();
-
-            switch (opcion) {
-                case 1: registrarCaso(teclado); break;
-                case 2: consultarCasos(); break;
-                case 3: actualizarEstado(teclado); break;
-                case 4: menuBusquedaAvanzada(teclado); break;
-                case 5: mostrarAlertas(); break;
-                case 6: break;
-                default: System.out.println("Opcion incorrecta.");
-            }
-        }
-    }
-
-    //! Temporal, submenu para gestionar las opciones de busqueda.
-    private void menuBusquedaAvanzada(Scanner teclado) {
-
-        // Comprobar si hay casos registrados antes de mostrar el menu de busqueda
-        if (cantidad == 0) {
-            System.out.println("Todavia no existen casos registrados. No se puede realizar busqueda.");
-            return;
-        }
-
-        System.out.println("\n--- FILTROS DE BUSQUEDA AVANZADA ---");
-        System.out.println("1. Buscar por Provincia");
-        System.out.println("2. Buscar por Estado y Provincia");
-        System.out.println("3. Buscar por Codigo");
-        System.out.print("Seleccione una opcion: ");
-        int op = teclado.nextInt();
-        teclado.nextLine();
-
-        if (op == 1) {
-            System.out.print("Ingrese la provincia: ");
-            String prov = teclado.nextLine();
-            buscarCasos(prov);
-
-        } else if (op == 2) {
-            System.out.print("Ingrese el estado (Abierto / En seguimiento / Cerrado): ");
-            String est = teclado.nextLine();
-            System.out.print("Ingrese la provincia: ");
-            String prov = teclado.nextLine();
-            buscarCasos(est, prov);
-
-        } else if (op == 3) {
-            System.out.print("Ingrese el codigo del caso: ");
-            int codigo = teclado.nextInt();
-            teclado.nextLine();
-            buscarCaso(codigo);
-
-        } else {
-            System.out.println("Opcion no valida.");
-        }
-    }
-
     //? RF01: solicita los datos y crea un objeto Caso.
-    private void registrarCaso(Scanner teclado) {
+    public void registrarCaso(Scanner teclado) {
 
         if (cantidad == casos.length) {
             System.out.println("No hay espacio para mas casos.");
@@ -149,7 +80,7 @@ public class ModuloCasos {
     }
 
     //? RF02: cambia el estado del caso y conserva el motivo en pantalla.
-    private void actualizarEstado(Scanner teclado) {
+    public void actualizarEstado(Scanner teclado) {
         System.out.print("Codigo del caso: ");
         int codigo = teclado.nextInt();
         teclado.nextLine();
