@@ -1,0 +1,79 @@
+[
+  {
+    "codigo": 1,
+    "codigoCaso": 1,
+    "tipo": "Fotografia",
+    "descripcion": "Captura de una camara cercana al ultimo lugar conocido",
+    "procedencia": "Camara de un comercio",
+    "fecha": "2025-11-03",
+    "archivo": "quito_comercio.jpg",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 2,
+    "codigoCaso": 2,
+    "tipo": "Video",
+    "descripcion": "Grabacion de una parada de transporte",
+    "procedencia": "Camara de seguridad",
+    "fecha": "2025-11-08",
+    "archivo": "guayaquil_parada.mp4",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 3,
+    "codigoCaso": 3,
+    "tipo": "Declaracion",
+    "descripcion": "Relato de una persona que la vio en el sector",
+    "procedencia": "Testigo",
+    "fecha": "2025-11-12",
+    "archivo": "declaracion_cuenca.pdf",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 4,
+    "codigoCaso": 4,
+    "tipo": "Fotografia",
+    "descripcion": "Imagen de una persona con vestimenta similar",
+    "procedencia": "Camara municipal",
+    "fecha": "2025-11-16",
+    "archivo": "loja_centro.jpg",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 5,
+    "codigoCaso": 5,
+    "tipo": "Documento",
+    "descripcion": "Registro de consulta en un establecimiento cercano",
+    "procedencia": "Establecimiento local",
+    "fecha": "2025-11-20",
+    "archivo": "consulta_ambato.pdf",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 6,
+    "codigoCaso": 2,
+    "tipo": "Declaracion",
+    "descripcion": "Informacion adicional sobre el recorrido observado",
+    "procedencia": "Conductor de autobus",
+    "fecha": "2025-11-09",
+    "archivo": "declaracion_guayaquil.pdf",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  },
+  {
+    "codigo": 7,
+    "codigoCaso": 4,
+    "tipo": "Video",
+    "descripcion": "Grabacion de acceso a una zona comercial",
+    "procedencia": "Camara de seguridad",
+    "fecha": "2025-11-17",
+    "archivo": "loja_acceso.mp4",
+    "estado": "Pendiente",
+    "observacion": "Sin observacion"
+  }
+]

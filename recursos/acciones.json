@@ -1,0 +1,52 @@
+[
+  {
+    "codigo": 1,
+    "codigoCaso": 1,
+    "actividad": "Entrevistar a comerciantes de la zona",
+    "zona": "La Mariscal, Quito",
+    "responsable": "Equipo de busqueda Quito",
+    "fechaPrevista": "2025-11-04",
+    "estado": "Pendiente",
+    "resultado": "Sin resultado"
+  },
+  {
+    "codigo": 2,
+    "codigoCaso": 2,
+    "actividad": "Revisar grabaciones del terminal",
+    "zona": "Terminal Terrestre, Guayaquil",
+    "responsable": "Equipo de busqueda Guayaquil",
+    "fechaPrevista": "2025-11-09",
+    "estado": "Pendiente",
+    "resultado": "Sin resultado"
+  },
+  {
+    "codigo": 3,
+    "codigoCaso": 3,
+    "actividad": "Verificar recorrido hacia el centro",
+    "zona": "Centro historico, Cuenca",
+    "responsable": "Equipo de busqueda Cuenca",
+    "fechaPrevista": "2025-11-13",
+    "estado": "Pendiente",
+    "resultado": "Sin resultado"
+  },
+  {
+    "codigo": 4,
+    "codigoCaso": 4,
+    "actividad": "Consultar en centros de salud",
+    "zona": "Centro, Loja",
+    "responsable": "Equipo de busqueda Loja",
+    "fechaPrevista": "2025-11-17",
+    "estado": "Pendiente",
+    "resultado": "Sin resultado"
+  },
+  {
+    "codigo": 5,
+    "codigoCaso": 5,
+    "actividad": "Recabar informacion en la parada",
+    "zona": "Parque Montalvo, Ambato",
+    "responsable": "Equipo de busqueda Ambato",
+    "fechaPrevista": "2025-11-21",
+    "estado": "Pendiente",
+    "resultado": "Sin resultado"
+  }
+]

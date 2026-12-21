@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": 1,
+    "caracteristicas": "Estatura media, cabello negro ondulado",
+    "fechaDesaparicion": "2025-11-03",
+    "lugar": "Quito",
+    "contactoFamiliar": "0990000001",
+    "provincia": "Pichincha",
+    "estado": "Abierto",
+    "motivoUltimaActualizacion": "",
+    "nombre": "Valeria Andrade",
+    "edad": 29
+  },
+  {
+    "codigo": 2,
+    "caracteristicas": "Estatura alta, cabello castaño",
+    "fechaDesaparicion": "2025-11-08",
+    "lugar": "Guayaquil",
+    "contactoFamiliar": "0990000002",
+    "provincia": "Guayas",
+    "estado": "Abierto",
+    "motivoUltimaActualizacion": "",
+    "nombre": "Mateo Cardenas",
+    "edad": 34
+  },
+  {
+    "codigo": 3,
+    "caracteristicas": "Estatura baja, cabello oscuro",
+    "fechaDesaparicion": "2025-11-12",
+    "lugar": "Cuenca",
+    "contactoFamiliar": "0990000003",
+    "provincia": "Azuay",
+    "estado": "Abierto",
+    "motivoUltimaActualizacion": "",
+    "nombre": "Camila Paredes",
+    "edad": 22
+  },
+  {
+    "codigo": 4,
+    "caracteristicas": "Estatura media, usa lentes",
+    "fechaDesaparicion": "2025-11-16",
+    "lugar": "Loja",
+    "contactoFamiliar": "0990000004",
+    "provincia": "Loja",
+    "estado": "Abierto",
+    "motivoUltimaActualizacion": "",
+    "nombre": "Diego Montalvo",
+    "edad": 41
+  },
+  {
+    "codigo": 5,
+    "caracteristicas": "Estatura media, cabello rojizo",
+    "fechaDesaparicion": "2025-11-20",
+    "lugar": "Ambato",
+    "contactoFamiliar": "0990000005",
+    "provincia": "Tungurahua",
+    "estado": "Abierto",
+    "motivoUltimaActualizacion": "",
+    "nombre": "Sofia Villacis",
+    "edad": 27
+  }
+]

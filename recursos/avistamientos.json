@@ -1,0 +1,82 @@
+[
+  {
+    "codigo": 1,
+    "codigoCaso": 1,
+    "descripcion": "Persona con descripcion similar caminando por la avenida",
+    "lugar": "La Mariscal, Quito",
+    "fecha": "2025-11-03",
+    "hora": "19:40",
+    "contacto": "0990000101",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 2,
+    "codigoCaso": 2,
+    "descripcion": "Persona similar abordando un autobus urbano",
+    "lugar": "Centro, Guayaquil",
+    "fecha": "2025-11-08",
+    "hora": "18:15",
+    "contacto": "0990000102",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 3,
+    "codigoCaso": 3,
+    "descripcion": "Persona similar cerca de una parada de bus",
+    "lugar": "El Vecino, Cuenca",
+    "fecha": "2025-11-12",
+    "hora": "20:10",
+    "contacto": "0990000103",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 4,
+    "codigoCaso": 4,
+    "descripcion": "Persona similar caminando hacia el centro",
+    "lugar": "San Sebastian, Loja",
+    "fecha": "2025-11-16",
+    "hora": "17:30",
+    "contacto": "0990000104",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 5,
+    "codigoCaso": 5,
+    "descripcion": "Persona similar vista junto al parque",
+    "lugar": "Parque Montalvo, Ambato",
+    "fecha": "2025-11-20",
+    "hora": "16:50",
+    "contacto": "0990000105",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 6,
+    "codigoCaso": 1,
+    "descripcion": "Persona similar ingresando a una cafeteria",
+    "lugar": "Centro historico, Quito",
+    "fecha": "2025-11-04",
+    "hora": "08:25",
+    "contacto": "0990000106",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 7,
+    "codigoCaso": 3,
+    "descripcion": "Persona similar esperando transporte",
+    "lugar": "Terminal Terrestre, Cuenca",
+    "fecha": "2025-11-13",
+    "hora": "07:45",
+    "contacto": "0990000107",
+    "estado": "Pendiente"
+  },
+  {
+    "codigo": 8,
+    "codigoCaso": 5,
+    "descripcion": "Persona similar caminando por una avenida",
+    "lugar": "Ficoa, Ambato",
+    "fecha": "2025-11-21",
+    "hora": "21:05",
+    "contacto": "0990000108",
+    "estado": "Pendiente"
+  }
+]
