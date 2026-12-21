@@ -25,6 +25,12 @@ public class Main {
         ModuloAcciones acciones = new ModuloAcciones();
         ModuloEstadisticas estadisticas = new ModuloEstadisticas();
         casos.conectarEvidencias(gestionEvidencias);
+
+        // Cargar datos desde archivos JSON.
+        casos.cargarCasos(persistencia.GestorArchivos.cargarCasos());
+        avistamientos.cargarAvistamientos(persistencia.GestorArchivos.cargarAvistamientos());
+        evidencias.cargarEvidencias(persistencia.GestorArchivos.cargarEvidencias());
+        acciones.cargarAcciones(persistencia.GestorArchivos.cargarAcciones());
         
         int opcion = 0;
         

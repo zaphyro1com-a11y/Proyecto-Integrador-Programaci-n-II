@@ -6,13 +6,17 @@ package modelo.evidencias;
 // REGISTRAR EVIDENCIAS
 // REVISAR EVIDENCIAS
 
+import java.util.ArrayList;
+
 public class GestionEvidencias {
 
-    private Evidencia[] evidencias;
+    private ArrayList<Evidencia> evidencias;
     private int cantidad;
 
+    //* Constructor */
     public GestionEvidencias() {
-        evidencias = new Evidencia[20];
+        evidencias = new ArrayList<>();
+
         cantidad = 0;
     }
 
@@ -37,7 +41,7 @@ public class GestionEvidencias {
                         archivo
                 );
 
-                evidencias[cantidad] = nueva;
+                evidencias.add(nueva);
                 cantidad++;
 
                 System.out.println("Evidencia registrada correctamente.");
@@ -55,8 +59,8 @@ public class GestionEvidencias {
 
         for (int i = 0; i < cantidad; i++) {
 
-            if (evidencias[i].getCodigo() == codigo) {
-                return evidencias[i];
+            if (evidencias.get(i).getCodigo() == codigo) {
+                return evidencias.get(i);
             }
         }
 
@@ -71,7 +75,7 @@ public class GestionEvidencias {
         }
 
         for (int i = 0; i < cantidad; i++) {
-            evidencias[i].mostrarEvidencia();
+            evidencias.get(i).mostrarEvidencia();
         }
     }
 
@@ -151,9 +155,23 @@ public class GestionEvidencias {
     public Evidencia obtenerEvidencia(int i) {
 
         if (i >= 0 && i < cantidad) {
-            return evidencias[i];
+            return evidencias.get(i);
         }
 
         return null;
     }
+
+    public int cargarEvidencias(ArrayList<Evidencia> evidenciasCargadas) {
+
+        if (evidenciasCargadas != null) {
+
+            evidencias.clear();
+            evidencias.addAll(evidenciasCargadas);
+            cantidad = evidencias.size();
+
+        } else { return -1; }
+
+        return cantidad;
+    }
+
 }

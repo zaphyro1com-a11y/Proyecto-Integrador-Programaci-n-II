@@ -1,5 +1,6 @@
 package negocio;
 
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Scanner;
@@ -19,13 +20,13 @@ import modelo.evidencias.GestionEvidencias;
 public class ModuloCasos {
     
     //* Atributos //
-    private Caso[] casos;
+    private ArrayList<Caso> casos;
     private int cantidad;
     private int siguienteCodigo;
 
     //* Constructor //
     public ModuloCasos() {
-        casos = new Caso[100];
+        casos = new ArrayList<>();
         cantidad = 0;
         siguienteCodigo = 1;
     }
@@ -33,7 +34,7 @@ public class ModuloCasos {
     //? RF01: solicita los datos y crea un objeto Caso.
     public void registrarCaso(Scanner teclado) {
 
-        if (cantidad == casos.length) {
+        if (cantidad == casos.size()) {
             System.out.println("No hay espacio para mas casos.");
             return;
         }
@@ -61,8 +62,8 @@ public class ModuloCasos {
             return;
         }
 
-        casos[cantidad] = new Caso(siguienteCodigo, nombre, edad,
-                caracteristicas, fecha, lugar, contacto, provincia);
+        casos.add(new Caso(siguienteCodigo, nombre, edad,
+                caracteristicas, fecha, lugar, contacto, provincia));
         System.out.println("Caso registrado con codigo: " + siguienteCodigo);
         cantidad++;
         siguienteCodigo++;
@@ -74,7 +75,7 @@ public class ModuloCasos {
             System.out.println("Todavia no existen casos registrados.");
         } else {
             for (int i = 0; i < cantidad; i++) {
-                casos[i].mostrarCaso();
+                casos.get(i).mostrarCaso();
             }
         }
     }
@@ -168,8 +169,8 @@ public class ModuloCasos {
     //? RF03: Busca un caso usando su codigo. Devuelve el Caso
     public Caso buscarCaso(int codigo) {
         for (int i = 0; i < cantidad; i++) {
-            if (casos[i].getCodigo() == codigo) {
-                return casos[i];
+            if (casos.get(i).getCodigo() == codigo) {
+                return casos.get(i);
             }
         }
         return null;
@@ -180,8 +181,8 @@ public class ModuloCasos {
         boolean encontrado = false;
         System.out.println("\n--- RESULTADOS PARA PROVINCIA: " + provinciaBuscada + " ---");
         for (int i = 0; i < cantidad; i++) {
-            if (casos[i].getProvincia().equalsIgnoreCase(provinciaBuscada)) {
-                casos[i].mostrarCaso();
+            if (casos.get(i).getProvincia().equalsIgnoreCase(provinciaBuscada)) {
+                casos.get(i).mostrarCaso();
                 encontrado = true;
             }
         }
@@ -195,9 +196,9 @@ public class ModuloCasos {
         boolean encontrado = false;
         System.out.println("\n--- RESULTADOS PARA ESTADO: " + estadoBuscado + " Y PROVINCIA: " + provinciaBuscada + " ---");
         for (int i = 0; i < cantidad; i++) {
-            if (casos[i].getEstado().equalsIgnoreCase(estadoBuscado) &&
-                casos[i].getProvincia().equalsIgnoreCase(provinciaBuscada)) {
-                casos[i].mostrarCaso();
+            if (casos.get(i).getEstado().equalsIgnoreCase(estadoBuscado) &&
+                casos.get(i).getProvincia().equalsIgnoreCase(provinciaBuscada)) {
+                casos.get(i).mostrarCaso();
                 encontrado = true;
             }
         }
@@ -218,14 +219,14 @@ public class ModuloCasos {
 
         System.out.println("\n--- ALERTAS DE CASOS CRITICOS ---");
         for (int i = 0; i < cantidad; i++) {
-            String estado = casos[i].getEstado();
+            String estado = casos.get(i).getEstado();
 
             if (!estado.equalsIgnoreCase("Cerrado")) {
                 try {
-                    LocalDate fechaDesaparicion = LocalDate.parse(casos[i].getFechaDesaparicion());
+                    LocalDate fechaDesaparicion = LocalDate.parse(casos.get(i).getFechaDesaparicion());
                     long diasTranscurridos = ChronoUnit.DAYS.between(fechaDesaparicion, hoy);
                     if (diasTranscurridos > 30) {
-                        System.out.println("[ALERTA] Caso Critico Prolongado (Codigo: " + casos[i].getCodigo() +
+                        System.out.println("[ALERTA] Caso Critico Prolongado (Codigo: " + casos.get(i).getCodigo() +
                                            ") - " + diasTranscurridos + " dias sin resolver.");
                         hayAlertas = true;
                     }
@@ -243,13 +244,32 @@ public class ModuloCasos {
     // Consulta cada caso por posicion
     public Caso obtenerCaso(int posicion) {
         if (posicion >= 0 && posicion < cantidad) {
-            return casos[posicion];
+            return casos.get(posicion);
         }
         return null;
     }
 
     public int getCantidad() {return cantidad;}
 
-    public void conectarEvidencias(GestionEvidencias gestionEvidencias) {
+    public int cargarCasos(ArrayList<Caso> casosCargados){
+
+        if (casosCargados != null) {
+            
+            this.casos = casosCargados;
+            this.cantidad = casosCargados.size();
+
+            // Actualizar el siguienteCodigo al valor máximo de los códigos existentes + 1
+            this.siguienteCodigo = casosCargados.stream().mapToInt(Caso::getCodigo).max().orElse(0) + 1;
+        
+            return cantidad;
+        
+        } else {
+            return -1;
+
+        }
+
     }
+
+    public void conectarEvidencias(GestionEvidencias gestionEvidencias) {}
+
 }

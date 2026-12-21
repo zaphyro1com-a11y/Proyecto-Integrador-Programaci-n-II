@@ -7,15 +7,16 @@ import javax.swing.*;
 import modelo.avistamientos.Avistamiento;
 import modelo.utilidades.Entrada;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ModuloAvistamientos {
 
-    private Avistamiento[] avistamientos = new Avistamiento[100];
+    private ArrayList<Avistamiento> avistamientos = new ArrayList<>();
     private int cantidad = 0;
     
     public void registrar(Scanner teclado, ModuloCasos casos) {
-        if (cantidad >= avistamientos.length) { System.out.println("Sin espacio."); return; }
+        if (cantidad >= avistamientos.size()) { System.out.println("Sin espacio."); return; }
         int codigoCaso = Entrada.numero(teclado, "Codigo del caso: ");
         if (casos.buscarCaso(codigoCaso) == null) { System.out.println("El caso no existe."); return; }
         String descripcion = Entrada.texto(teclado, "Descripcion: ");
@@ -24,19 +25,19 @@ public class ModuloAvistamientos {
         String hora = Entrada.texto(teclado, "Hora: ");
         String contacto = Entrada.texto(teclado, "Contacto: ");
         if (descripcion.equals("") || lugar.equals("") || fecha.equals("")) { System.out.println("Faltan datos obligatorios."); return; }
-        avistamientos[cantidad] = new Avistamiento(cantidad + 1, codigoCaso, descripcion, lugar, fecha, hora, contacto);
+        avistamientos.add(new Avistamiento(cantidad + 1, codigoCaso, descripcion, lugar, fecha, hora, contacto));
         cantidad++;
         System.out.println("Avistamiento registrado. Codigo: " + cantidad);
     }
     
     public Avistamiento buscar(int codigo) {
-        for (int i = 0; i < cantidad; i++) if (avistamientos[i].getCodigo() == codigo) return avistamientos[i];
+        for (int i = 0; i < cantidad; i++) if (avistamientos.get(i).getCodigo() == codigo) return avistamientos.get(i);
         return null;
     }
     
     public void consultar() {
         if (cantidad == 0) System.out.println("No existen avistamientos.");
-        for (int i = 0; i < cantidad; i++) avistamientos[i].mostrarAvistamiento();
+        for (int i = 0; i < cantidad; i++) avistamientos.get(i).mostrarAvistamiento();
     }
     
     public void revisar(Scanner teclado) {
@@ -94,13 +95,13 @@ public class ModuloAvistamientos {
         int i = 0;
 
         while (i < cantidad) {
-            if (avistamientos[i] != null
-                && avistamientos[i].getEstado().equalsIgnoreCase("Descartado")) {
+            if (avistamientos.get(i) != null
+                && avistamientos.get(i).getEstado().equalsIgnoreCase("Descartado")) {
 
                 for (int j = i; j < cantidad - 1; j++) {
-                    avistamientos[j] = avistamientos[j + 1];
+                    avistamientos.set(j, avistamientos.get(j + 1));
                 }
-                avistamientos[cantidad - 1] = null;
+                avistamientos.remove(cantidad - 1);
                 cantidad--;
                 eliminados++;
             } else {
@@ -117,8 +118,16 @@ public class ModuloAvistamientos {
     public int getCantidad() { return cantidad; }
 
     public Avistamiento obtener(int posicion) {
-        if (posicion >= 0 && posicion < cantidad) return avistamientos[posicion];
+        if (posicion >= 0 && posicion < cantidad) return avistamientos.get(posicion);
         return null;
+    }
+
+    public int cargarAvistamientos(ArrayList<Avistamiento> avistamientosCargados) {
+        if (avistamientosCargados == null) return -1;
+        avistamientos.clear();
+        avistamientos.addAll(avistamientosCargados);
+        cantidad = avistamientos.size();
+        return cantidad;
     }
 
 }

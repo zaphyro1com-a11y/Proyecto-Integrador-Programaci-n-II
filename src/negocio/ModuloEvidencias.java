@@ -3,10 +3,12 @@ package negocio;
 // Responsable de la clase y sus metodos: Sebastian Paredes Pacheco.
 // Modulo 3: RF05 registro y RF06 revision de evidencias.
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import modelo.evidencias.GestionEvidencias;
 import modelo.utilidades.Entrada;
+import modelo.evidencias.Evidencia;
 
 public class ModuloEvidencias {
 
@@ -38,6 +40,10 @@ public class ModuloEvidencias {
         String revisor = Entrada.texto(teclado, "Nombre del revisor: ");
         String fecha = Entrada.texto(teclado, "Fecha de revision (AAAA-MM-DD): ");
         gestion.revisarConDatos(codigo, estado, justificacion, revisor, fecha);
+    }
+
+    public int cargarEvidencias(ArrayList<Evidencia> evidenciasCargadas) {
+        return gestion.cargarEvidencias(evidenciasCargadas);
     }
 
 }
