@@ -5,7 +5,7 @@ package negocio;
 import javax.swing.*;
 
 import modelo.avistamientos.Avistamiento;
-import modelo.utilidades.Entrada;
+import modelo.utilidades.LectorConsola;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -17,13 +17,13 @@ public class ModuloAvistamientos {
     
     public void registrar(Scanner teclado, ModuloCasos casos) {
         if (cantidad >= avistamientos.size()) { System.out.println("Sin espacio."); return; }
-        int codigoCaso = Entrada.numero(teclado, "Codigo del caso: ");
+        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso: ");
         if (casos.buscarCaso(codigoCaso) == null) { System.out.println("El caso no existe."); return; }
-        String descripcion = Entrada.texto(teclado, "Descripcion: ");
-        String lugar = Entrada.texto(teclado, "Lugar: ");
-        String fecha = Entrada.texto(teclado, "Fecha (AAAA-MM-DD): ");
-        String hora = Entrada.texto(teclado, "Hora: ");
-        String contacto = Entrada.texto(teclado, "Contacto: ");
+        String descripcion = LectorConsola.texto(teclado, "Descripcion: ");
+        String lugar = LectorConsola.texto(teclado, "Lugar: ");
+        String fecha = LectorConsola.texto(teclado, "Fecha (AAAA-MM-DD): ");
+        String hora = LectorConsola.texto(teclado, "Hora: ");
+        String contacto = LectorConsola.texto(teclado, "Contacto: ");
         if (descripcion.equals("") || lugar.equals("") || fecha.equals("")) { System.out.println("Faltan datos obligatorios."); return; }
         avistamientos.add(new Avistamiento(cantidad + 1, codigoCaso, descripcion, lugar, fecha, hora, contacto));
         cantidad++;
@@ -34,18 +34,21 @@ public class ModuloAvistamientos {
         for (int i = 0; i < cantidad; i++) if (avistamientos.get(i).getCodigo() == codigo) return avistamientos.get(i);
         return null;
     }
-    
-    public void consultar() {
-        if (cantidad == 0) System.out.println("No existen avistamientos.");
-        for (int i = 0; i < cantidad; i++) avistamientos.get(i).mostrarAvistamiento();
+
+    // Devuelve un arreglo Estatico de avistamientos.
+    public Avistamiento[] consultar() {
+        if (cantidad == 0) return null;
+
+        Avistamiento[] resultado = avistamientos.toArray(new Avistamiento[0]);
+        return resultado;
     }
     
     public void revisar(Scanner teclado) {
-        int codigo = Entrada.numero(teclado, "Codigo del avistamiento: ");
+        int codigo = LectorConsola.numero(teclado, "Codigo del avistamiento: ");
         Avistamiento a = buscar(codigo);
         if (a == null) { System.out.println("No se encontro el avistamiento."); return; }
         System.out.println("1. Pendiente\n2. Verificado\n3. Descartado");
-        int opcion = Entrada.numero(teclado, "Estado: ");
+        int opcion = LectorConsola.numero(teclado, "Estado: ");
         if (opcion == 1) a.setEstado("Pendiente");
         else if (opcion == 2) a.setEstado("Verificado");
         else if (opcion == 3) a.setEstado("Descartado");
@@ -54,7 +57,7 @@ public class ModuloAvistamientos {
     }
 
     public void descartarDuplicados(Scanner teclado){
-        int codigoCaso = Entrada.numero(teclado, "Codigo del caso que desea revisar: ");
+        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso que desea revisar: ");
         int descartados = 0;
 
         for (Avistamiento base : avistamientos) {

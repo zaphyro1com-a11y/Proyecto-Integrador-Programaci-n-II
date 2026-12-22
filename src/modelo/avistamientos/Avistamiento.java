@@ -25,25 +25,23 @@ public class Avistamiento {
         this.estado = "Pendiente";
     }
 
+    //* Propiedades */
+
     public int getCodigo() { return codigo; }
+
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
-    public int getCodigoCaso() {return codigoCaso;}
-    public String getFecha() {
-        return fecha;
-    }
-    public String getLugar() {
-        return lugar;
-    }
 
-    public void mostrarAvistamiento() {
-        System.out.println("Codigo reporte: " + codigo);
-        System.out.println("Codigo del caso: " + codigoCaso);
-        System.out.println("Descripcion: " + descripcion);
-        System.out.println("Lugar: " + lugar);
-        System.out.println("Fecha y hora: " + fecha + " " + hora);
-        System.out.println("Contacto: " + contacto);
-        System.out.println("Estado: " + estado);
-        System.out.println("----------------------------------");
-    }
+    public int getCodigoCaso() {return codigoCaso;}
+
+    public String getFecha() { return fecha; }
+
+    public String getLugar() { return lugar; }
+
+    public String getDescripcion() { return descripcion; }
+
+    public String getHora() { return hora; }
+
+    public String getContacto() { return contacto; }
+
 }

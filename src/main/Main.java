@@ -1,7 +1,7 @@
 package main;
 
 import modelo.evidencias.GestionEvidencias;
-import modelo.utilidades.Entrada;
+import modelo.utilidades.LectorConsola;
 import negocio.ModuloAcciones;
 import negocio.ModuloAvistamientos;
 import negocio.ModuloCasos;
@@ -37,7 +37,7 @@ public class Main {
         while (opcion != 6) {
             
             mostrarMenuPrincipal();
-            opcion = Entrada.numero(teclado, "Opcion: ");
+            opcion = LectorConsola.numero(teclado, "Opcion: ");
 
             switch (opcion) {
 
@@ -83,7 +83,7 @@ public class Main {
             System.out.println("Responsable: Matheo Cañarejo");
             System.out.println("1. Registrar accion\n2. Consultar acciones\n3. Actualizar accion\n4. Volver al menu principal");
 
-            opcion = Entrada.numero(teclado, "Opcion: ");
+            opcion = LectorConsola.numero(teclado, "Opcion: ");
 
             switch (opcion) {
                 case 1: acciones.registrar(teclado, casos); break;
@@ -110,7 +110,7 @@ public class Main {
             System.out.println("5. Limpiar/Eliminar Casos Descartados");
             System.out.println("6. Volver al menu principal");
 
-            opcion = Entrada.numero(teclado, "Opcion: ");
+            opcion = LectorConsola.numero(teclado, "Opcion: ");
 
             switch (opcion) {
                 case 1: avistamientos.registrar(teclado, casos); break;
@@ -146,7 +146,7 @@ public class Main {
 
             switch (opcion) {
                 case 1: casos.registrarCaso(teclado); break;
-                case 2: casos.consultarCasos(); break;
+                case 2: casos.consultar(); break;
                 case 3: casos.actualizarEstado(teclado); break;
                 case 4: menuCasos_Busqueda(teclado, casos); break;
                 case 5: casos.mostrarAlertas(); break;
@@ -210,7 +210,7 @@ public class Main {
             System.out.println("3. Evidencias por estado");
             System.out.println("4. Volver al menu principal");
             
-            opcion = Entrada.numero(teclado, "Opcion: ");
+            opcion = LectorConsola.numero(teclado, "Opcion: ");
             
             switch (opcion) {
                 case 1:
@@ -252,11 +252,11 @@ public class Main {
             System.out.println("3. Revisar evidencia");
             System.out.println("4. Volver al menu principal");
             
-            opcion = Entrada.numero(teclado, "Opcion: ");
+            opcion = LectorConsola.numero(teclado, "Opcion: ");
             
             switch (opcion) {
                 case 1: evidencias.registrar(teclado, casos); break;
-                case 2: evidencias.gestion.mostrarTodas(); break;
+                case 2: evidencias.gestion.consultar(); break;
                 case 3: evidencias.revisar(teclado); break;
                 case 4: break;
                 default: System.out.println("Opcion incorrecta.");

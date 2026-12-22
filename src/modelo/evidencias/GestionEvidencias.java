@@ -58,7 +58,6 @@ public class GestionEvidencias {
     public Evidencia buscar(int codigo) {
 
         for (int i = 0; i < cantidad; i++) {
-
             if (evidencias.get(i).getCodigo() == codigo) {
                 return evidencias.get(i);
             }
@@ -67,16 +66,15 @@ public class GestionEvidencias {
         return null;
     }
 
-    public void mostrarTodas() {
+    // Devuelve una lista con todas las evidencias
+    public Evidencia[] consultar() {
 
-        if (cantidad == 0) {
-            System.out.println("No hay evidencias registradas.");
-            return;
-        }
+        if (cantidad == 0) { return null; }
 
-        for (int i = 0; i < cantidad; i++) {
-            evidencias.get(i).mostrarEvidencia();
-        }
+        Evidencia[] resultado = evidencias.toArray(new Evidencia[0]);
+
+        return resultado;
+
     }
 
     public void revisar(int codigo, String estado,

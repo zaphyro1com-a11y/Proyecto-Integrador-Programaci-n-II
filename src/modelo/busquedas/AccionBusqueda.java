@@ -5,6 +5,8 @@ package modelo.busquedas;
 // Representa una actividad que se realiza para buscar a alguien.
 // ======================================================
 public class AccionBusqueda {
+
+    //* Atributos */
     private int codigo;
     private int codigoCaso;
     private String actividad;
@@ -14,6 +16,7 @@ public class AccionBusqueda {
     private String estado;
     private String resultado;
 
+    //* Constructor */
     public AccionBusqueda(int codigo, int codigoCaso, String actividad, String zona,
                           String responsable, String fechaPrevista) {
         this.codigo = codigo;
@@ -26,19 +29,24 @@ public class AccionBusqueda {
         this.resultado = "Sin resultado";
     }
 
+    //* Propiedades */
+
     public int getCodigo() { return codigo; }
+
+    public int getCodigoCaso() { return codigoCaso; }
+
+    public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+
+    public String getResultado() { return resultado; }
     public void setResultado(String resultado) { this.resultado = resultado; }
 
-    public void mostrarAccion() {
-        System.out.println("Codigo accion: " + codigo);
-        System.out.println("Codigo caso: " + codigoCaso);
-        System.out.println("Actividad: " + actividad);
-        System.out.println("Zona: " + zona);
-        System.out.println("Responsable: " + responsable);
-        System.out.println("Fecha prevista: " + fechaPrevista);
-        System.out.println("Estado: " + estado);
-        System.out.println("Resultado: " + resultado);
-        System.out.println("----------------------------------");
-    }
+    public String getActividad() { return actividad; }
+
+    public String getZona() { return zona; }
+
+    public String getResponsable() { return responsable; }
+
+    public  String getFechaPrevista() { return fechaPrevista; }
+
 }

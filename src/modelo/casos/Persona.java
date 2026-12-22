@@ -5,18 +5,20 @@ package modelo.casos;
 // Contiene los datos generales que puede tener una persona.
 // ======================================================
 public class Persona {
+
+    //* Atributos */
     protected String nombre;
     protected int edad;
 
-    // Constructor de la clase Persona.
+    //*  Constructor de la clase Persona. //
     public Persona(String nombre, int edad) {
         this.nombre = nombre;
         this.edad = edad;
     }
 
-    // Método para mostrar los datos generales.
-    public void mostrarDatos() {
-        System.out.println("Nombre: " + nombre);
-        System.out.println("Edad: " + edad);
-    }
+    //* Propiedades */
+
+    public int getEdad() { return edad; }
+
+    public String getNombre() { return nombre; }
 }

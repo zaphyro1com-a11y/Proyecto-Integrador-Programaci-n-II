@@ -5,6 +5,8 @@ package modelo.casos;
 // Utiliza extends para heredar nombre y edad de Persona.
 // ======================================================
 public class Caso extends Persona {
+
+    //* Atributos */
     private int codigo;
     private String caracteristicas;
     private String fechaDesaparicion;
@@ -15,10 +17,11 @@ public class Caso extends Persona {
     private String motivoUltimaActualizacion;
     //private int codigoCaso;
 
-    // Constructor de Caso. super llama al constructor de Persona.
+    //* Constructor //
     public Caso(int codigo, String nombre, int edad, String caracteristicas,
                 String fechaDesaparicion, String lugar,
                 String contactoFamiliar, String provincia) {
+
         super(nombre, edad);
         this.codigo = codigo;
         this.caracteristicas = caracteristicas;
@@ -28,38 +31,31 @@ public class Caso extends Persona {
         this.provincia = provincia;
         this.estado = "Abierto";
         this.motivoUltimaActualizacion = "";
+
     }
+
+    //* Propiedades */
 
     public int getCodigo() { return codigo; }
+
     public String getNombre() { return nombre; }
+
     public int getEdad() { return edad; }
+
     public String getFechaDesaparicion() { return fechaDesaparicion; }
+
     public String getLugar() { return lugar; }
+
     public String getProvincia() { return provincia; }
+
     public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+
     public String getMotivoUltimaActualizacion() { return motivoUltimaActualizacion; }
+    public void setMotivoUltimaActualizacion(String motivo) { this.motivoUltimaActualizacion = motivo; }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
+    public String getCaracteristicas() { return caracteristicas; }
 
-    public void setMotivoUltimaActualizacion(String motivo) {
-        this.motivoUltimaActualizacion = motivo;
-    }
+    public String getContactoFamiliar() { return contactoFamiliar; }
 
-    // Muestra la información completa del caso.
-    public void mostrarCaso() {
-        System.out.println("----------------------------------");
-        System.out.println("Codigo: " + codigo);
-        super.mostrarDatos();
-        System.out.println("Caracteristicas: " + caracteristicas);
-        System.out.println("Fecha: " + fechaDesaparicion);
-        System.out.println("Lugar: " + lugar);
-        System.out.println("Contacto familiar: " + contactoFamiliar);
-        System.out.println("Provincia: " + provincia);
-        System.out.println("Estado: " + estado);
-        if (!motivoUltimaActualizacion.isEmpty()) {
-            System.out.println("Motivo de la ultima actualizacion: " + motivoUltimaActualizacion);
-        }
-    }
 }

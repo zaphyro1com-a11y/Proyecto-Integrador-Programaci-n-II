@@ -70,13 +70,17 @@ public class ModuloCasos {
     }
 
     //? RF01: presenta todos los casos registrados.
-    public void consultarCasos() {
+    // Devuelve un arreglo con todos los casos.
+    public Caso[] consultar() {
         if (cantidad == 0) {
-            System.out.println("Todavia no existen casos registrados.");
+            return null;
+
         } else {
-            for (int i = 0; i < cantidad; i++) {
-                casos.get(i).mostrarCaso();
-            }
+            
+            Caso[] resultado= casos.toArray(new Caso[0]);
+
+            return resultado;
+
         }
     }
 
@@ -177,34 +181,45 @@ public class ModuloCasos {
     }
 
     //? RF03: Busca un caso por provincia. Los muestra en pantalla.
-    public void buscarCasos(String provinciaBuscada) {
-        boolean encontrado = false;
-        System.out.println("\n--- RESULTADOS PARA PROVINCIA: " + provinciaBuscada + " ---");
-        for (int i = 0; i < cantidad; i++) {
-            if (casos.get(i).getProvincia().equalsIgnoreCase(provinciaBuscada)) {
-                casos.get(i).mostrarCaso();
-                encontrado = true;
+    // Devuelve un arreglo con todos los casos.
+    public ArrayList<Caso> buscarCasos(String provinciaBuscada) {
+        ArrayList<Caso> encontrados = new ArrayList<>();
+
+        if (provinciaBuscada == null) { return encontrados; }
+
+        int limite = Math.min(cantidad, casos.size()); //prevenir que lamentar...
+
+        for (int i = 0; i < limite; i++) {
+            Caso actual = casos.get(i);
+            if (actual != null && provinciaBuscada.equalsIgnoreCase(actual.getProvincia())) {
+                encontrados.add(actual);
             }
         }
-        if (!encontrado) {
-            System.out.println("No se encontraron casos en esta provincia.");
-        }
+
+        if (encontrados.isEmpty()) { return null; }
+
+        return encontrados;
     }
 
     //? RF03: Busca un caso por estado y provincia. Los muestra en pantalla.
-    public void buscarCasos(String estadoBuscado, String provinciaBuscada) {
-        boolean encontrado = false;
-        System.out.println("\n--- RESULTADOS PARA ESTADO: " + estadoBuscado + " Y PROVINCIA: " + provinciaBuscada + " ---");
-        for (int i = 0; i < cantidad; i++) {
-            if (casos.get(i).getEstado().equalsIgnoreCase(estadoBuscado) &&
-                casos.get(i).getProvincia().equalsIgnoreCase(provinciaBuscada)) {
-                casos.get(i).mostrarCaso();
-                encontrado = true;
+    // Devuelve un arreglo con todos los casos.
+    public ArrayList<Caso> buscarCasos(String estadoBuscado, String provinciaBuscada) {
+        
+        ArrayList<Caso> encontrados = new ArrayList<>();
+
+        if (estadoBuscado == null || provinciaBuscada == null) { return encontrados; }
+
+        int limite = Math.min(cantidad, casos.size()); //porsi
+        for (int i = 0; i < limite; i++) {
+            Caso actual = casos.get(i);
+            if (actual != null
+                    && estadoBuscado.equalsIgnoreCase(actual.getEstado())
+                    && provinciaBuscada.equalsIgnoreCase(actual.getProvincia())) {
+                encontrados.add(actual);
             }
         }
-        if (!encontrado) {
-            System.out.println("No se encontraron casos con esos filtros.");
-        }
+
+        return encontrados;
     }
 
     //? RF04: Detecta casos abiertos o en seguimiento con mas de 30 dias de antiguedad.

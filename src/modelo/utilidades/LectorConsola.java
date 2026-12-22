@@ -2,8 +2,11 @@ package modelo.utilidades;
 
 // Responsable: integracion grupal.
 // Metodos de lectura compartidos por los cinco modulos.
+
 import java.util.Scanner;
-public class Entrada {
+
+public class LectorConsola {
+
     public static int numero(Scanner teclado, String mensaje) {
         while (true) {
             System.out.print(mensaje);
@@ -12,8 +15,10 @@ public class Entrada {
             catch (NumberFormatException e) { System.out.println("Ingrese un numero valido."); }
         }
     }
+
     public static String texto(Scanner teclado, String mensaje) {
         System.out.print(mensaje);
         return teclado.nextLine().trim();
     }
+    
 }
