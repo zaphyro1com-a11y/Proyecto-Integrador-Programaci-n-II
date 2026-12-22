@@ -2,6 +2,10 @@ package persistencia;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 
@@ -21,7 +25,10 @@ public class GestorArchivos {
 
     public static ArrayList<Caso> cargarCasos() {
         Type tipoLista = new TypeToken<ArrayList<Caso>>() {}.getType();
-        return cargarLista(Path.of("recursos", "casos.json"), tipoLista);
+        Gson gson = new GsonBuilder()
+            .registerTypeAdapter(Caso.class, (JsonDeserializer<Caso>) GestorArchivos::deserializarCaso)
+            .create();
+        return cargarLista(Path.of("recursos", "casos.json"), tipoLista, gson);
     }
 
     public static ArrayList<AccionBusqueda> cargarAcciones() {
@@ -40,13 +47,38 @@ public class GestorArchivos {
     }
 
     private static <T> ArrayList<T> cargarLista(Path rutaArchivo, Type tipoLista) {
+        return cargarLista(rutaArchivo, tipoLista, new Gson());
+    }
+
+    private static <T> ArrayList<T> cargarLista(Path rutaArchivo, Type tipoLista, Gson gson) {
         try {
             String json = Files.readString(rutaArchivo, StandardCharsets.UTF_8);
-            ArrayList<T> lista = new Gson().fromJson(json, tipoLista);
+            ArrayList<T> lista = gson.fromJson(json, tipoLista);
             return lista != null ? lista : new ArrayList<>();
         } catch (IOException | JsonParseException e) {
             return new ArrayList<>();
         }
+    }
+
+    private static Caso deserializarCaso(JsonElement elemento, Type tipo,
+                                         JsonDeserializationContext contexto) throws JsonParseException {
+        JsonObject objeto = elemento.getAsJsonObject();
+        String[] fechas = contexto.deserialize(objeto.get("fechaUltimaActualizacion"), String[].class);
+        String[] motivos = contexto.deserialize(objeto.get("motivoUltimaActualizacion"), String[].class);
+
+        Caso caso = new Caso(
+                objeto.get("codigo").getAsInt(),
+                objeto.get("nombre").getAsString(),
+                objeto.get("edad").getAsInt(),
+                objeto.get("caracteristicas").getAsString(),
+                objeto.get("fechaDesaparicion").getAsString(),
+                objeto.get("lugar").getAsString(),
+                objeto.get("contactoFamiliar").getAsString(),
+                objeto.get("provincia").getAsString(),
+                objeto.get("estado").getAsString(),
+                fechas,
+                motivos);
+        return caso;
     }
 
     public static boolean saveArrayList(ArrayList<?> lista, String nombreArchivo) {

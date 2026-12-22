@@ -10,6 +10,7 @@ import java.util.ArrayList;
 
 public class GestionEvidencias {
 
+    //* Atributos */
     private ArrayList<Evidencia> evidencias;
     private int cantidad;
 
@@ -20,39 +21,38 @@ public class GestionEvidencias {
         cantidad = 0;
     }
 
-    public void registrar(int codigoCaso, String tipo,
+    // Permite registrar una nueva evidencia y devuelve el codigo de la misma una vez este registrada
+    public int registrar(int codigoCaso, String tipo,
                           String descripcion, String procedencia,
                           String fecha, String archivo) {
 
-        if (cantidad < 20) {
-
-            if (codigoCaso > 0 && tipo != null && !tipo.equals("") &&
+        if (codigoCaso > 0 && tipo != null && !tipo.equals("") &&
                     descripcion != null && !descripcion.equals("") &&
                     procedencia != null && !procedencia.equals("") &&
                     fecha != null && !fecha.equals("")) {
 
-                Evidencia nueva = new Evidencia(
-                        cantidad + 1,
-                        codigoCaso,
-                        tipo,
-                        descripcion,
-                        procedencia,
-                        fecha,
-                        archivo
-                );
+            int codigoEvidencia = getSiguienteCodigo();    
+            
+            evidencias.add(new Evidencia(codigoEvidencia, codigoCaso, tipo, descripcion,
+                                        procedencia, fecha, archivo));
+            cantidad++;
 
-                evidencias.add(nueva);
-                cantidad++;
+            return codigoEvidencia;
 
-                System.out.println("Evidencia registrada correctamente.");
+        } else { return -1; }
 
-            } else {
-                System.out.println("Faltan datos de la evidencia.");
-            }
+    }
 
-        } else {
-            System.out.println("No hay espacio para mas evidencias.");
+    private int getSiguienteCodigo(){
+
+        int codigoMayor = 0;
+
+        for (Evidencia evidencia : evidencias) {
+            if (evidencia.getCodigo() > codigoMayor) codigoMayor = evidencia.getCodigo();
         }
+
+        return codigoMayor + 1;
+
     }
 
     public Evidencia buscar(int codigo) {
@@ -77,8 +77,7 @@ public class GestionEvidencias {
 
     }
 
-    public void revisar(int codigo, String estado,
-                        String observacion) {
+    public int revisar(int codigo, String estado, String observacion) {
 
         Evidencia encontrada = buscar(codigo);
 
@@ -93,28 +92,17 @@ public class GestionEvidencias {
                     encontrada.setEstado(estado);
                     encontrada.setObservacion(observacion);
 
-                    System.out.println("Evidencia revisada correctamente.");
-
-                } else {
-                    System.out.println("Debes escribir una observacion.");
+                    return 1;
                 }
-
-            } else {
-                System.out.println("Estado incorrecto.");
             }
-
-        } else {
-            System.out.println("No se encontro la evidencia.");
         }
+
+        return -1;
     }
 
-    public int getCantidad() {
-        return cantidad;
-    }
+    public int getCantidad() { return cantidad; }
 
-    public void revisarConDatos(int codigo, String estado,
-                                String justificacion, String revisor,
-                                String fecha) {
+    public int revisar(int codigo, String estado, String justificacion, String revisor, String fecha) {
 
         Evidencia encontrada = buscar(codigo);
 
@@ -130,24 +118,14 @@ public class GestionEvidencias {
 
                     encontrada.setEstado(estado);
 
-                    encontrada.setObservacion(
-                            justificacion + " | Revisor: " +
-                                    revisor + " | Fecha: " + fecha
-                    );
+                    encontrada.setObservacion( justificacion + " | Revisor: " + revisor + " | Fecha: " + fecha);
 
-                    System.out.println("Evidencia revisada correctamente.");
+                    return 1;
+                } 
+            } 
+        } 
 
-                } else {
-                    System.out.println("Faltan datos para la revision.");
-                }
-
-            } else {
-                System.out.println("Estado incorrecto.");
-            }
-
-        } else {
-            System.out.println("No se encontro la evidencia.");
-        }
+        return -1;
     }
 
     public Evidencia obtenerEvidencia(int i) {

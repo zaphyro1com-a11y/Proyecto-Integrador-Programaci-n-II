@@ -4,6 +4,8 @@ package modelo.avistamientos;
 // Representa un reporte ciudadano relacionado con un caso.
 // ======================================================
 public class Avistamiento {
+
+    //* Atributos */
     private int codigo;
     private int codigoCaso;
     private String descripcion;
@@ -13,6 +15,16 @@ public class Avistamiento {
     private String contacto;
     private String estado;
 
+    //* Estados */
+    public static enum estadoAvistamiento {
+    
+        PENDIENTE,
+        VERIFICADO,
+        DESCARTADO
+        
+    };
+
+    //* Constructor */
     public Avistamiento(int codigo, int codigoCaso, String descripcion,
                         String lugar, String fecha, String hora, String contacto) {
         this.codigo = codigo;

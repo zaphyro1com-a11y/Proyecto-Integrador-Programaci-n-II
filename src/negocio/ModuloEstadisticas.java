@@ -4,17 +4,21 @@ package negocio;
 // Modulo 5: estadisticas y reportes basicos.
 
 import modelo.evidencias.GestionEvidencias;
-
+import modelo.casos.Caso;
 
 public class ModuloEstadisticas {
 
-    public int contarCasosPorEstado(ModuloCasos casos, String estadoBuscado) {
+    public int contarCasosPorEstado(ModuloCasos modCasos, String estadoBuscado) {
+        
         int cantidad = 0;
-        for (int i = 0; i < casos.getCantidad(); i++) {
-            if (casos.obtenerCaso(i).getEstado().equals(estadoBuscado)) {
+        Caso[] casos = modCasos.getCasos();
+
+        for (Caso caso : casos) {
+            if (caso.getEstado().equals(estadoBuscado)) {
                 cantidad++;
             }
         }
+
         return cantidad;
     }
 
@@ -25,7 +29,7 @@ public class ModuloEstadisticas {
                 cantidad++;
             }
         }
+        
         return cantidad;
     }
-
 }

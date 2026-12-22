@@ -1,47 +1,63 @@
 package negocio;
 
+import java.time.LocalDate;
+
 // Responsable de la clase y sus metodos: Sebastian Paredes Pacheco.
 // Modulo 3: RF05 registro y RF06 revision de evidencias.
 
+//* Imports */
 import java.util.ArrayList;
-import java.util.Scanner;
-
+// locales
 import modelo.evidencias.GestionEvidencias;
-import modelo.utilidades.LectorConsola;
 import modelo.evidencias.Evidencia;
 
 public class ModuloEvidencias {
 
+    //* Atributos */
     public GestionEvidencias gestion;
 
+    //* Constructor */
     public ModuloEvidencias(GestionEvidencias gestion) { this.gestion = gestion; }
  
-    public void registrar(Scanner teclado, ModuloCasos casos) {
-        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso: ");
-        if (casos.buscarCaso(codigoCaso) == null) { System.out.println("El caso no existe."); return; }
-        String tipo = LectorConsola.texto(teclado, "Tipo (fotografia, documento, testimonio, video): ");
-        String descripcion = LectorConsola.texto(teclado, "Descripcion: ");
-        String procedencia = LectorConsola.texto(teclado, "Procedencia: ");
-        String fecha = LectorConsola.texto(teclado, "Fecha (AAAA-MM-DD): ");
-        String archivo = LectorConsola.texto(teclado, "Nombre o ruta del archivo (opcional): ");
+    public int registrar(ModuloCasos casos, int codigoCaso, String tipo, String descripcion,
+                    String procedencia, String fecha, String archivo) {
+        
+        // Comprobar relacion de datos
+        if (casos.buscarCaso(codigoCaso) == null) { return -1; }
+        
+        //Guardar evidencia
         gestion.registrar(codigoCaso, tipo, descripcion, procedencia, fecha, archivo);
+    
+        return 1;
     }
     
-    public void revisar(Scanner teclado) {
-        int codigo = LectorConsola.numero(teclado, "Codigo de la evidencia: ");
-        if (gestion.buscar(codigo) == null) { System.out.println("No se encontro la evidencia."); return; }
-        System.out.println("1. Verificada\n2. Descartada");
-        int opcion = LectorConsola.numero(teclado, "Nuevo estado: ");
-        String estado;
-        if (opcion == 1) estado = "Verificada";
-        else if (opcion == 2) estado = "Descartada";
-        else { System.out.println("Opcion incorrecta."); return; }
-        String justificacion = LectorConsola.texto(teclado, "Justificacion: ");
-        String revisor = LectorConsola.texto(teclado, "Nombre del revisor: ");
-        String fecha = LectorConsola.texto(teclado, "Fecha de revision (AAAA-MM-DD): ");
-        gestion.revisarConDatos(codigo, estado, justificacion, revisor, fecha);
+    // Devuelve una evidencia segun el codigo
+    public Evidencia buscar(int codigoEvidencia) {
+        
+        // buscar evidencia
+        Evidencia resultado = gestion.buscar(codigoEvidencia);
+        
+        return resultado;
     }
 
+    // Actualiza el estado de revision de una evidencia. Devuelve 1 si hubo exito o -1 si falló
+    public int actualizarEstado(int codigoEvidencia, String estado, String justificacion, String userName){
+
+        // Establecer estado
+        if (estado.equalsIgnoreCase("Verificada")) estado = "Verificada";
+        else if (estado.equalsIgnoreCase("Decartada")) estado = "Descartada";
+        else { return -1; }
+
+        // Establecer fecha
+        String fecha = LocalDate.now().toString();
+
+        // Actualizar info
+        gestion.revisar(codigoEvidencia, estado, justificacion, userName, fecha);
+
+        return 1;
+    }
+
+    // LIMPIA y CARGA evidencias al gesto de evidencias desde "evidencias.json"
     public int cargarEvidencias(ArrayList<Evidencia> evidenciasCargadas) {
         return gestion.cargarEvidencias(evidenciasCargadas);
     }

@@ -2,37 +2,80 @@ package negocio;
 
 // Responsable de la clase y sus metodos: Gabriel Rivera.
 // Modulo 2: registro, consulta y revision de avistamientos.
-import javax.swing.*;
 
 import modelo.avistamientos.Avistamiento;
-import modelo.utilidades.LectorConsola;
+import modelo.avistamientos.Avistamiento.estadoAvistamiento;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class ModuloAvistamientos {
 
+    //* Atributos */
     private ArrayList<Avistamiento> avistamientos = new ArrayList<>();
     private int cantidad = 0;
-    
-    public void registrar(Scanner teclado, ModuloCasos casos) {
-        if (cantidad >= avistamientos.size()) { System.out.println("Sin espacio."); return; }
-        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso: ");
-        if (casos.buscarCaso(codigoCaso) == null) { System.out.println("El caso no existe."); return; }
-        String descripcion = LectorConsola.texto(teclado, "Descripcion: ");
-        String lugar = LectorConsola.texto(teclado, "Lugar: ");
-        String fecha = LectorConsola.texto(teclado, "Fecha (AAAA-MM-DD): ");
-        String hora = LectorConsola.texto(teclado, "Hora: ");
-        String contacto = LectorConsola.texto(teclado, "Contacto: ");
-        if (descripcion.equals("") || lugar.equals("") || fecha.equals("")) { System.out.println("Faltan datos obligatorios."); return; }
-        avistamientos.add(new Avistamiento(cantidad + 1, codigoCaso, descripcion, lugar, fecha, hora, contacto));
+
+    //* Propiedades */
+    public int getCantidad() { return cantidad; }
+
+    //* Metodos */
+
+    // Registra un Avistamiento, Devuelve el codigo de la accion creada, si falla devuelve -1
+    public int registrar(ModuloCasos casos, int codigoCaso, String descripcion, String lugar, String fecha, String hora, String contacto) {
+
+        //! Tamaño de avistamientos ilimitado (ArrayList)/
+        //if (cantidad >= avistamientos.size()) { System.out.println("Sin espacio."); return; }
+        
+        // Validar Relacion entre caso y avistamiento
+        if (casos.buscarCaso(codigoCaso) == null) { return -1; }
+        
+        // Validar los datos
+        if (descripcion.equals("") || lugar.equals("") || fecha.equals("")) { return -1; }
+        
+        // Guardar Nuevo Avistamiento
+
+        int codigoAvistamiento= getSiguienteCodigo();
+
+        avistamientos.add(new Avistamiento(codigoAvistamiento, codigoCaso, descripcion, lugar, fecha, hora, contacto));
+        
         cantidad++;
-        System.out.println("Avistamiento registrado. Codigo: " + cantidad);
+
+        return codigoAvistamiento;
     }
     
+    private int getSiguienteCodigo(){
+
+        int codigoMayor = 0;
+
+        for (Avistamiento avistamiento : avistamientos) {
+            if (avistamiento.getCodigo() > codigoMayor) codigoMayor = avistamiento.getCodigo();
+        }
+
+        return codigoMayor + 1;
+
+    }
+
+    // Devuelve un avistamiento segun su codigo
     public Avistamiento buscar(int codigo) {
         for (int i = 0; i < cantidad; i++) if (avistamientos.get(i).getCodigo() == codigo) return avistamientos.get(i);
         return null;
+    }
+
+    // Devuelve la lista de avistamientos asignada a un caso, devuelve null si no encuentra ninguno.
+    public ArrayList<Avistamiento> buscarPorCaso(int codigoCaso){
+
+        ArrayList<Avistamiento> resultado = new ArrayList<>();
+
+        for (Avistamiento avistamiento: avistamientos){
+            if(avistamiento.getCodigoCaso() == codigoCaso){
+                resultado.add(avistamiento);
+
+            }
+        }
+
+        // Comprobar contenido
+        if(resultado.isEmpty()) {return null;}
+
+        return resultado;
     }
 
     // Devuelve un arreglo Estatico de avistamientos.
@@ -43,88 +86,75 @@ public class ModuloAvistamientos {
         return resultado;
     }
     
-    public void revisar(Scanner teclado) {
-        int codigo = LectorConsola.numero(teclado, "Codigo del avistamiento: ");
-        Avistamiento a = buscar(codigo);
-        if (a == null) { System.out.println("No se encontro el avistamiento."); return; }
-        System.out.println("1. Pendiente\n2. Verificado\n3. Descartado");
-        int opcion = LectorConsola.numero(teclado, "Estado: ");
-        if (opcion == 1) a.setEstado("Pendiente");
-        else if (opcion == 2) a.setEstado("Verificado");
-        else if (opcion == 3) a.setEstado("Descartado");
-        else { System.out.println("Opcion incorrecta."); return; }
-        System.out.println("Avistamiento actualizado.");
+    // Recibe el codigo de un avistamiento y modifica su estado. Devuelve 0 si tuvo exito o -1 si falló
+    public int actualizar(int codigoAvistamiento, estadoAvistamiento estado) {
+        
+        // Buscar
+        Avistamiento a = buscar(codigoAvistamiento);
+
+        // Comprobar
+        if (a == null) { return -1; }
+
+        // Asignar Estado
+        if (estado == estadoAvistamiento.PENDIENTE) a.setEstado("Pendiente");
+        else if (estado == estadoAvistamiento.VERIFICADO) a.setEstado("Verificado");
+        else if (estado == estadoAvistamiento.DESCARTADO) a.setEstado("Descartado");
+        else {  return -1; }
+        
+        return 0;
     }
 
-    public void descartarDuplicados(Scanner teclado){
-        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso que desea revisar: ");
-        int descartados = 0;
+    // Detecta avistamientos duplicados en un caso y descarta las repeticiones posteriores.
+    // Devuelve la lista de duplicados o null si no encuentra ninguno.
+    public ArrayList<Avistamiento> descartarDuplicados(int codigoCaso){
 
-        for (Avistamiento base : avistamientos) {
-            if (base == null
-                    || base.getCodigoCaso() != codigoCaso
-                    || base.getEstado().equalsIgnoreCase("Descartado"))
-                continue;
+        ArrayList<Avistamiento> avistamientosCaso = buscarPorCaso(codigoCaso);
+        if (avistamientosCaso == null) { return null; }
 
-            for (Avistamiento candidato : avistamientos) {
-                if (candidato == null
-                        || base == candidato
-                        || candidato.getCodigoCaso() != codigoCaso
-                        || candidato.getEstado().equalsIgnoreCase("Descartado")) {
-                    continue;
+        ArrayList<Avistamiento> duplicados = new ArrayList<>();
+
+        for (int i = 0; i < avistamientosCaso.size(); i++) {
+            Avistamiento actual = avistamientosCaso.get(i);
+            boolean esDuplicado = false;
+
+            for (int j = 0; j < i; j++) {
+                Avistamiento anterior = avistamientosCaso.get(j);
+                if (java.util.Objects.equals(actual.getDescripcion(), anterior.getDescripcion())
+                    && java.util.Objects.equals(actual.getFecha(), anterior.getFecha())
+                    && java.util.Objects.equals(actual.getHora(), anterior.getHora())
+                    && java.util.Objects.equals(actual.getLugar(), anterior.getLugar())
+                    && java.util.Objects.equals(actual.getContacto(), anterior.getContacto())) {
+                    esDuplicado = true;
+                    break;
                 }
+            }
 
-                if (base.getFecha().equalsIgnoreCase(candidato.getFecha())
-                        && base.getLugar().equalsIgnoreCase(candidato.getLugar())) {
-                    candidato.setEstado("Descartado");
-                    descartados++;
-                    JOptionPane.showMessageDialog(null, "Reporte Duplicado Detectado\nCodigo: " + candidato.getCodigo());
-                }
+            if (esDuplicado) {
+                actualizar(actual.getCodigo(), estadoAvistamiento.DESCARTADO);
+                duplicados.add(actual);
             }
         }
 
-        if (descartados == 0)
-            System.out.println("No existen reportes duplicados\n");
-        else
-            System.out.println("Total de casos duplicados: " + descartados);
-
+        return duplicados.isEmpty() ? null : duplicados;
     }
 
-    public void limpiarDescartados(){
-        if (cantidad == 0)
-            return;
+    // Elimina un avistamiento de la lista
+    // Usar solo para eliminar duplicados u en ptras circunstancias
+    //Devuelve -1 si no encontro el avistamiento, 1 si hubo exito
+    public int eliminarAvistamiento(int codigoAvistamiento){
 
-        int eliminados = 0;
-        int i = 0;
+        Avistamiento avistamiento = buscar(codigoAvistamiento);
 
-        while (i < cantidad) {
-            if (avistamientos.get(i) != null
-                && avistamientos.get(i).getEstado().equalsIgnoreCase("Descartado")) {
+        if(avistamiento == null) {return -1;}
 
-                for (int j = i; j < cantidad - 1; j++) {
-                    avistamientos.set(j, avistamientos.get(j + 1));
-                }
-                avistamientos.remove(cantidad - 1);
-                cantidad--;
-                eliminados++;
-            } else {
-                i++;
-            }
-        }
+        if(avistamientos.remove(avistamiento)){
+            return 1;
 
-        if (eliminados == 0)
-            JOptionPane.showMessageDialog(null, "No habia avistamientos descartados para eliminar");
-        else
-            JOptionPane.showMessageDialog(null, "Avistamientos descartados eliminados: " + eliminados);
+        }else { return -1; }
+    
     }
 
-    public int getCantidad() { return cantidad; }
-
-    public Avistamiento obtener(int posicion) {
-        if (posicion >= 0 && posicion < cantidad) return avistamientos.get(posicion);
-        return null;
-    }
-
+    // LIMPIA el modulo y CARGA avistamientos desde "avistamientos.json" y los agrega al modulo.
     public int cargarAvistamientos(ArrayList<Avistamiento> avistamientosCargados) {
         if (avistamientosCargados == null) return -1;
         avistamientos.clear();

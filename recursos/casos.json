@@ -7,7 +7,22 @@
     "contactoFamiliar": "0990000001",
     "provincia": "Pichincha",
     "estado": "Abierto",
-    "motivoUltimaActualizacion": "",
+    "fechaUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "motivoUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
     "nombre": "Valeria Andrade",
     "edad": 29
   },
@@ -19,7 +34,22 @@
     "contactoFamiliar": "0990000002",
     "provincia": "Guayas",
     "estado": "Abierto",
-    "motivoUltimaActualizacion": "",
+    "fechaUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "motivoUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
     "nombre": "Mateo Cardenas",
     "edad": 34
   },
@@ -31,7 +61,22 @@
     "contactoFamiliar": "0990000003",
     "provincia": "Azuay",
     "estado": "Abierto",
-    "motivoUltimaActualizacion": "",
+    "fechaUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "motivoUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
     "nombre": "Camila Paredes",
     "edad": 22
   },
@@ -43,7 +88,22 @@
     "contactoFamiliar": "0990000004",
     "provincia": "Loja",
     "estado": "Abierto",
-    "motivoUltimaActualizacion": "",
+    "fechaUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "motivoUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
     "nombre": "Diego Montalvo",
     "edad": 41
   },
@@ -55,7 +115,22 @@
     "contactoFamiliar": "0990000005",
     "provincia": "Tungurahua",
     "estado": "Abierto",
-    "motivoUltimaActualizacion": "",
+    "fechaUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "motivoUltimaActualizacion": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
     "nombre": "Sofia Villacis",
     "edad": 27
   }

@@ -16,6 +16,16 @@ public class AccionBusqueda {
     private String estado;
     private String resultado;
 
+
+    //* Estados */
+    public static  enum estadosAcciones {
+    
+        PENDIENTE,
+        EN_PROCESO,
+        FINALIZADA
+        
+    }
+
     //* Constructor */
     public AccionBusqueda(int codigo, int codigoCaso, String actividad, String zona,
                           String responsable, String fechaPrevista) {

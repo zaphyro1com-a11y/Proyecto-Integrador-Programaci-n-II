@@ -3,11 +3,10 @@ package negocio;
 // Responsable de la clase y sus metodos: Matheo Cañarejo.
 // Modulo 4: seguimiento de acciones de busqueda.
 
-import java.util.Scanner;
 import java.util.ArrayList;
 
 import modelo.busquedas.AccionBusqueda;
-import modelo.utilidades.LectorConsola;
+import modelo.busquedas.AccionBusqueda.estadosAcciones;
 
 public class ModuloAcciones {
 
@@ -15,25 +14,46 @@ public class ModuloAcciones {
     private ArrayList<AccionBusqueda> acciones = new ArrayList<>();
     private int cantidad = 0;
 
+    //* Propiedades */
+    public int getCantidad() { return cantidad; }
+
     //* Metodos */
+    
+    // Registra una Accion, devuelve el codigo de la accion creada o -1 si fallo.
+    public int registrar(ModuloCasos casos, int codigoCaso, String actividad, String zona, String responsable, String fecha) {
 
-    public void registrar(Scanner teclado, ModuloCasos casos) {
+        //! La cantidad de acciones es ilimitada ArrayList
+        //if (cantidad >= acciones.size()) { System.out.println("Sin espacio."); return; }
+        
+        //Verificar la relacion entre datos
+        if (casos.buscarCaso(codigoCaso) == null) { return -1; }
+        
+        // Verificar valores
+        if (actividad.equals("") || zona.equals("") || responsable.equals("") || fecha.equals("")) { 
+            return -1; 
+        }
 
-        if (cantidad >= acciones.size()) { System.out.println("Sin espacio."); return; }
-        
-        int codigoCaso = LectorConsola.numero(teclado, "Codigo del caso: ");
-        
-        if (casos.buscarCaso(codigoCaso) == null) { System.out.println("El caso no existe."); return; }
-        String actividad = LectorConsola.texto(teclado, "Actividad: ");
-        String zona = LectorConsola.texto(teclado, "Zona: ");
-        String responsable = LectorConsola.texto(teclado, "Responsable de la actividad: ");
-        String fecha = LectorConsola.texto(teclado, "Fecha prevista: ");
-        if (actividad.equals("") || zona.equals("") || responsable.equals("") || fecha.equals("")) { System.out.println("Faltan datos."); return; }
-        acciones.add(new AccionBusqueda(cantidad + 1, codigoCaso, actividad, zona, responsable, fecha));
+        // Agregar Accion
+        int codigoAccion = getSiguienteCodigo();
+        acciones.add(new AccionBusqueda(codigoAccion, codigoCaso, actividad, zona, responsable, fecha));
         cantidad++;
-        System.out.println("Accion registrada. Codigo: " + cantidad);
+
+        return codigoAccion;
     }
 
+    // Devuelve el siguiente codigo en funcion del ultimo codigo (el mayor de todas las acciones)
+    private int getSiguienteCodigo() {
+
+        int codigoMayor = 0;
+
+        for (AccionBusqueda accion : acciones) {
+            if (accion.getCodigo() > codigoMayor) codigoMayor = accion.getCodigo();
+        }
+
+        return codigoMayor + 1;
+    }
+
+    // Devuelve una AccionBusqueda en funcion del codigo ingresado, devuelve null si no lo encuentra
     public AccionBusqueda buscar(int codigo) {
         for (int i = 0; i < cantidad; i++) if (acciones.get(i).getCodigo() == codigo) return acciones.get(i);
         return null;
@@ -49,23 +69,34 @@ public class ModuloAcciones {
 
     }
 
-    public void actualizar(Scanner teclado) {
-        int codigo = LectorConsola.numero(teclado, "Codigo de la accion: ");
-        AccionBusqueda a = buscar(codigo);
-        if (a == null) { System.out.println("No se encontro la accion."); return; }
-        System.out.println("1. Pendiente\n2. En proceso\n3. Finalizada");
-        int opcion = LectorConsola.numero(teclado, "Estado: ");
-        if (opcion == 1) a.setEstado("Pendiente");
-        else if (opcion == 2) a.setEstado("En proceso");
-        else if (opcion == 3) a.setEstado("Finalizada");
-        else { System.out.println("Opcion incorrecta."); return; }
-        String resultado = LectorConsola.texto(teclado, "Resultado o avance: ");
-        if (!resultado.equals("")) a.setResultado(resultado);
-        System.out.println("Accion actualizada.");
+    // Actualiza una AccionBusqueda, devuelve 0 o -1 si falla
+    public int actualizar(int codigo, estadosAcciones estado, String resultado) {
+        
+        // buscar Accion
+        AccionBusqueda accion = buscar(codigo); 
+
+        // Validar Accion
+        if(accion == null) { return -1; }
+
+        // Asignar un Estado a la accion
+        if(estado == estadosAcciones.PENDIENTE){
+            accion.setEstado("Pendiente");
+        
+        } else if(estado == estadosAcciones.EN_PROCESO){
+            accion.setEstado("En Proceso");
+
+        } else if(estado == estadosAcciones.FINALIZADA){
+            accion.setEstado("Finalizada");
+
+        } else { return -1; }
+        
+        // Asignar un avanze/resultado
+        if (!resultado.equals("")) { accion.setResultado(resultado); }
+        
+        return 0;
     }
 
-    public int getCantidad() { return cantidad; }
-
+    // Carga acciones desde acciones.json y devuelve el numero de acciones en el modulo
     public int cargarAcciones(ArrayList<AccionBusqueda> accionesCargadas) {
         
         if (accionesCargadas != null) {

@@ -1,11 +1,12 @@
 package negocio;
 
+//* Imports */
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Scanner;
-
+// locales
 import modelo.casos.Caso;
+import modelo.casos.Caso.estadoCasos;
 import modelo.evidencias.GestionEvidencias;
 
 // ======================================================
@@ -22,51 +23,48 @@ public class ModuloCasos {
     //* Atributos //
     private ArrayList<Caso> casos;
     private int cantidad;
-    private int siguienteCodigo;
 
     //* Constructor //
     public ModuloCasos() {
         casos = new ArrayList<>();
         cantidad = 0;
-        siguienteCodigo = 1;
+ 
     }
 
-    //? RF01: solicita los datos y crea un objeto Caso.
-    public void registrarCaso(Scanner teclado) {
+    //* Propiedades */
 
-        if (cantidad == casos.size()) {
+    public int getCantidad() {return cantidad;}
+
+    public Caso[] getCasos() {
+        
+        Caso[] resultado = casos.toArray(new Caso[0]);
+        return resultado; }
+
+    //* Metodos */
+    //? RF01: solicita los datos y crea un objeto Caso.
+    // Devulve el codigo del caso creado o -1 si falló.
+    public int registrarCaso(String nombre, int edad, String caracteristicas, String fecha, String lugar, String contacto, String provincia) {
+
+        //! casos ahora es un ArrayList */
+        /*if (cantidad == casos.size()) {
             System.out.println("No hay espacio para mas casos.");
             return;
-        }
-
-        System.out.print("Nombre de la persona: ");
-        String nombre = teclado.nextLine();
-        System.out.print("Edad: ");
-        int edad = teclado.nextInt();
-        teclado.nextLine();
-        System.out.print("Caracteristicas fisicas: ");
-        String caracteristicas = teclado.nextLine();
-        System.out.print("Fecha de desaparicion (AAAA-MM-DD): ");
-        String fecha = teclado.nextLine();
-        System.out.print("Ultimo lugar conocido: ");
-        String lugar = teclado.nextLine();
-        System.out.print("Contacto familiar: ");
-        String contacto = teclado.nextLine();
-        System.out.print("Provincia: ");
-        String provincia = teclado.nextLine();
+        }*/
 
         // Validaciones basicas
         if (nombre.equals("") || edad < 0 || fecha.equals("") ||
                 lugar.equals("") || provincia.equals("")) {
-            System.out.println("Datos incorrectos. Revise los campos.");
-            return;
+            return -1;
         }
 
-        casos.add(new Caso(siguienteCodigo, nombre, edad,
+        int codigoCaso = getSiguienteCodigo();
+
+        casos.add(new Caso(codigoCaso, nombre, edad,
                 caracteristicas, fecha, lugar, contacto, provincia));
-        System.out.println("Caso registrado con codigo: " + siguienteCodigo);
+
         cantidad++;
-        siguienteCodigo++;
+
+        return codigoCaso;
     }
 
     //? RF01: presenta todos los casos registrados.
@@ -80,94 +78,48 @@ public class ModuloCasos {
             Caso[] resultado= casos.toArray(new Caso[0]);
 
             return resultado;
-
         }
     }
 
-    //? RF02: cambia el estado del caso y conserva el motivo en pantalla.
-    public void actualizarEstado(Scanner teclado) {
-        System.out.print("Codigo del caso: ");
-        int codigo = teclado.nextInt();
-        teclado.nextLine();
+    // Actualiza el estado y registra fecha y motivo como un par en el historial.
+    public int actualizarEstado(int codigoCaso, estadoCasos estado, String motivo) {
+        
+        String nuevoEstado;
 
-        Caso caso = buscarCaso(codigo);
-        if (caso == null) {
-            System.out.println("No se encontro el caso.");
-            return;
+        // Buscar Caso
+        Caso caso = buscarCaso(codigoCaso);
+        if (caso == null) { return -1; }
+
+        // Establecer el nuevo estado
+        if (estado == estadoCasos.ABIERTO) {
+            nuevoEstado = "Abierto";
+        
+        } else if (estado == estadoCasos.EN_SEGUIMIENTO) {
+            nuevoEstado = "En seguimiento";
+        
+        } else if (estado == estadoCasos.CERRADO) {
+            nuevoEstado = "Cerrado";
+        
+        } else { return -1; }
+
+        // Comprobar el cambio de estado
+        if (nuevoEstado.equalsIgnoreCase(caso.getEstado())) { return 0; }
+
+        // Establecer motivo
+        if (motivo.equalsIgnoreCase("encontrado")) {
+            motivo = "Encontrado";
+
+        } else if (motivo.equalsIgnoreCase("fallido")) {
+            motivo = "Fallido";
+
         }
 
-        System.out.println("\n--- NUEVO ESTADO ---");
-        System.out.println("Estado actual: " + caso.getEstado());
-        System.out.println("1. Abierto");
-        System.out.println("2. En seguimiento");
-        System.out.println("3. Cerrado");
-        System.out.print("Nuevo estado: ");
-        int opcion = teclado.nextInt();
-        teclado.nextLine();
+        //Asignar estado, motivo y fecha del cambio
+        caso.setEstado(nuevoEstado);
+        String fecha = LocalDate.now().toString();
+        caso.setUltimaActualizacion(fecha, motivo);
 
-        if (opcion == 1) {
-            // Comprobar que el caso no esté ya abierto antes de cambiarlo
-            if (caso.getEstado().equals("Abierto")) {
-                System.out.println("El caso ya está en estado 'Abierto'. No se realizaron cambios.");
-                return;
-            }
-
-            caso.setEstado("Abierto");
-
-        } else if (opcion == 2) {
-            // Comprobar que el caso no esté ya en seguimiento antes de cambiarlo
-            if (caso.getEstado().equals("En seguimiento")) {
-                System.out.println("El caso ya está en estado 'En seguimiento'. No se realizaron cambios.");
-                return;
-            }
-            caso.setEstado("En seguimiento");
-
-        } else if (opcion == 3) {
-
-            // Comprobar que el caso no esté ya cerrado antes de cambiarlo
-            if (caso.getEstado().equals("Cerrado")) {
-                System.out.println("El caso ya está en estado 'Cerrado'. No se realizaron cambios.");
-                return;
-            }
-
-            System.out.print("¿El respaldo fue revisado por personal autorizado? (si/no): ");
-            String respaldo = teclado.nextLine();
-            if (!respaldo.equalsIgnoreCase("si")) {
-                System.out.println("No se puede cerrar el caso sin respaldo revisado.");
-                return;
-            }
-            caso.setEstado("Cerrado");
-        } else {
-
-            System.out.println("Estado incorrecto.");
-            return;
-        }
-
-        System.out.println("Motivo del cambio: ");
-        System.out.println("1. Encontrado");
-        System.out.println("2. Fallido");
-        System.out.println("3. Motivo personalizado");
-        System.out.print("Seleccione una opcion: ");
-        opcion = teclado.nextInt();
-        teclado.nextLine();
-
-        if (opcion == 1) {
-            caso.setMotivoUltimaActualizacion("Encontrado");
-
-        } else if (opcion == 2) {
-            caso.setMotivoUltimaActualizacion("Fallido");
-
-        } else if (opcion == 3) {
-            System.out.print("Ingrese el motivo personalizado: ");
-            String motivoPersonalizado = teclado.nextLine();
-            caso.setMotivoUltimaActualizacion(motivoPersonalizado);
-
-        } else {
-            System.out.println("Opcion de motivo incorrecta.");
-            return;
-        }
-
-        System.out.println("Estado actualizado. Motivo registrado: " + caso.getMotivoUltimaActualizacion());
+        return 1;
     }
 
     //? RF03: Busca un caso usando su codigo. Devuelve el Caso
@@ -223,16 +175,16 @@ public class ModuloCasos {
     }
 
     //? RF04: Detecta casos abiertos o en seguimiento con mas de 30 dias de antiguedad.
-    public void mostrarAlertas() {
-        if (cantidad == 0) {
-            System.out.println("No hay casos registrados para generar alertas.");
-            return;
-        }
+    // devuelve una lista de los casos obtenidos o null, si no encuentra.
+    public ArrayList<Caso> mostrarAlertas() {
+        
+        // verificar casos
+        if (cantidad == 0) { return null; }
 
         LocalDate hoy = LocalDate.now();
         boolean hayAlertas = false;
+        ArrayList<Caso> resultado = new ArrayList<>();
 
-        System.out.println("\n--- ALERTAS DE CASOS CRITICOS ---");
         for (int i = 0; i < cantidad; i++) {
             String estado = casos.get(i).getEstado();
 
@@ -241,8 +193,9 @@ public class ModuloCasos {
                     LocalDate fechaDesaparicion = LocalDate.parse(casos.get(i).getFechaDesaparicion());
                     long diasTranscurridos = ChronoUnit.DAYS.between(fechaDesaparicion, hoy);
                     if (diasTranscurridos > 30) {
-                        System.out.println("[ALERTA] Caso Critico Prolongado (Codigo: " + casos.get(i).getCodigo() +
-                                           ") - " + diasTranscurridos + " dias sin resolver.");
+
+                        resultado.add(casos.get(i));
+
                         hayAlertas = true;
                     }
                 } catch (Exception e) {
@@ -251,20 +204,22 @@ public class ModuloCasos {
             }
         }
 
-        if (!hayAlertas) {
-            System.out.println("No existen casos criticos prolongados.");
-        }
+        if (!hayAlertas) { return null; }
+        return resultado;
     }
 
-    // Consulta cada caso por posicion
-    public Caso obtenerCaso(int posicion) {
-        if (posicion >= 0 && posicion < cantidad) {
-            return casos.get(posicion);
-        }
-        return null;
-    }
+    // Devuelve un codigo disponible para el siguiente caso
+    private int getSiguienteCodigo(){
 
-    public int getCantidad() {return cantidad;}
+        int codigoMayor = 0;
+
+        for (Caso caso : casos) {
+            if (caso.getCodigo() > codigoMayor) codigoMayor = caso.getCodigo();
+        }
+
+        return codigoMayor + 1;
+
+    }
 
     public int cargarCasos(ArrayList<Caso> casosCargados){
 
@@ -273,9 +228,6 @@ public class ModuloCasos {
             this.casos = casosCargados;
             this.cantidad = casosCargados.size();
 
-            // Actualizar el siguienteCodigo al valor máximo de los códigos existentes + 1
-            this.siguienteCodigo = casosCargados.stream().mapToInt(Caso::getCodigo).max().orElse(0) + 1;
-        
             return cantidad;
         
         } else {
