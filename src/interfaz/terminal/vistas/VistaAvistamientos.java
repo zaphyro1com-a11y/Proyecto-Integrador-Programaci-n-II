@@ -8,9 +8,9 @@ import java.util.Scanner;
 import modelo.avistamientos.Avistamiento;
 import modelo.avistamientos.Avistamiento.estadoAvistamiento;
 import modelo.casos.Caso;
-import modelo.utilidades.LectorConsola;
 import negocio.ModuloAvistamientos;
 import negocio.ModuloCasos;
+import utilidades.LectorConsola;
 
 public class VistaAvistamientos {
 

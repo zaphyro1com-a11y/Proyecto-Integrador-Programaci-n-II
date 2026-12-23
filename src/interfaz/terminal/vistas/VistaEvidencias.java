@@ -5,9 +5,9 @@ import java.util.Scanner;
 
 import modelo.casos.Caso;
 import modelo.evidencias.Evidencia;
-import modelo.utilidades.LectorConsola;
 import negocio.ModuloCasos;
 import negocio.ModuloEvidencias;
+import utilidades.LectorConsola;
 
 public class VistaEvidencias {
 

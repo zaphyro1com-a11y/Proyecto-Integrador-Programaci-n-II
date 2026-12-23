@@ -6,9 +6,9 @@ import java.util.Scanner;
 import modelo.busquedas.AccionBusqueda;
 import modelo.busquedas.AccionBusqueda.estadosAcciones;
 import modelo.casos.Caso;
-import modelo.utilidades.LectorConsola;
 import negocio.ModuloAcciones;
 import negocio.ModuloCasos;
+import utilidades.LectorConsola;
 
 public class VistaAcciones {
 

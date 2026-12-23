@@ -2,9 +2,9 @@ package interfaz.terminal;
 
 import modelo.casos.Caso;
 import modelo.evidencias.GestionEvidencias;
-import modelo.utilidades.LectorConsola;
 import negocio.*;
 import persistencia.GestorArchivos;
+import utilidades.LectorConsola;
 
 import java.util.Scanner;
 

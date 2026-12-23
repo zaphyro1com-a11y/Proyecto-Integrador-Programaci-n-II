@@ -1,4 +1,4 @@
-package modelo.utilidades;
+package utilidades;
 
 // Responsable: integracion grupal.
 // Metodos de lectura compartidos por los cinco modulos.

@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import modelo.casos.Caso;
-import modelo.utilidades.LectorConsola;
 import negocio.ModuloCasos;
+import utilidades.LectorConsola;
 
 public class VistaCasos {
 

@@ -3,11 +3,11 @@ package interfaz.terminal.vistas;
 import java.util.Scanner;
 
 import modelo.evidencias.GestionEvidencias;
-import modelo.utilidades.LectorConsola;
 import negocio.ModuloAcciones;
 import negocio.ModuloAvistamientos;
 import negocio.ModuloCasos;
 import negocio.ModuloEstadisticas;
+import utilidades.LectorConsola;
 
 public class VistaEstadisticas {
 
