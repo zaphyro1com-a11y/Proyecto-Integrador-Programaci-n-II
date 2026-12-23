@@ -2,12 +2,15 @@ package negocio;
 
 //* Imports */
 import java.util.ArrayList;
+import java.time.Duration;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import java.time.format.DateTimeFormatter;
 // locales
 import modelo.casos.Caso;
 import modelo.casos.Caso.estadoCasos;
-import modelo.evidencias.GestionEvidencias;
 
 // ======================================================
 // MODULO 1: GESTION Y ESTADO DE CASOS
@@ -16,6 +19,7 @@ import modelo.evidencias.GestionEvidencias;
 // RF02: Actualizar el estado del caso.
 // -- Agregados -----------------------------------------
 // RF03: Filtros de busqueda avanzados.
+// RF04: Recomendaciones de accion por caso.
 // ======================================================
 
 public class ModuloCasos {
@@ -31,6 +35,12 @@ public class ModuloCasos {
  
     }
 
+    public ModuloCasos(ArrayList<Caso> casos){
+        this.casos = casos;
+        cantidad = casos.size();
+
+    }
+
     //* Propiedades */
 
     public int getCantidad() {return cantidad;}
@@ -43,24 +53,36 @@ public class ModuloCasos {
     //* Metodos */
     //? RF01: solicita los datos y crea un objeto Caso.
     // Devulve el codigo del caso creado o -1 si falló.
-    public int registrarCaso(String nombre, int edad, String caracteristicas, String fecha, String lugar, String contacto, String provincia) {
+    public int registrarCaso(String nombre, int edad, String caracteristicas, String fecha,
+                             String horaDesaparicion, String salud, String lugar,
+                             String contacto, String provincia) {
 
-        //! casos ahora es un ArrayList */
-        /*if (cantidad == casos.size()) {
-            System.out.println("No hay espacio para mas casos.");
-            return;
-        }*/
+        if (nombre == null || nombre.trim().isEmpty() || edad < 0 || edad > 110
+                || caracteristicas == null || caracteristicas.trim().isEmpty()
+                || lugar == null || lugar.trim().isEmpty()
+                || contacto == null || contacto.trim().isEmpty()
+                || provincia == null || provincia.trim().isEmpty()
+                || !saludValida(salud) || "No confirmado".equalsIgnoreCase(salud)) {
+            return -1;
+        }
 
-        // Validaciones basicas
-        if (nombre.equals("") || edad < 0 || fecha.equals("") ||
-                lugar.equals("") || provincia.equals("")) {
+        String fechaNormalizada;
+        String horaNormalizada;
+        try {
+            fechaNormalizada = LocalDate.parse(fecha).toString();
+            horaNormalizada = LocalTime.parse(horaDesaparicion)
+                    .format(DateTimeFormatter.ofPattern("HH:mm"));
+        } catch (DateTimeParseException | NullPointerException e) {
             return -1;
         }
 
         int codigoCaso = getSiguienteCodigo();
+        String fechaHoraRegistro = LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
         casos.add(new Caso(codigoCaso, nombre, edad,
-                caracteristicas, fecha, lugar, contacto, provincia));
+                caracteristicas, fechaNormalizada, horaNormalizada, fechaHoraRegistro,
+                salud, lugar, contacto, provincia, "Abierto", new String[0], new String[0]));
 
         cantidad++;
 
@@ -69,16 +91,11 @@ public class ModuloCasos {
 
     //? RF01: presenta todos los casos registrados.
     // Devuelve un arreglo con todos los casos.
-    public Caso[] consultar() {
+    public ArrayList<Caso> consultar() {
         if (cantidad == 0) {
             return null;
 
-        } else {
-            
-            Caso[] resultado= casos.toArray(new Caso[0]);
-
-            return resultado;
-        }
+        } else { return casos; }
     }
 
     // Actualiza el estado y registra fecha y motivo como un par en el historial.
@@ -159,7 +176,7 @@ public class ModuloCasos {
         
         ArrayList<Caso> encontrados = new ArrayList<>();
 
-        if (estadoBuscado == null || provinciaBuscada == null) { return encontrados; }
+        if (estadoBuscado == null || provinciaBuscada == null) { return null; }
 
         int limite = Math.min(cantidad, casos.size()); //porsi
         for (int i = 0; i < limite; i++) {
@@ -174,38 +191,127 @@ public class ModuloCasos {
         return encontrados;
     }
 
-    //? RF04: Detecta casos abiertos o en seguimiento con mas de 30 dias de antiguedad.
-    // devuelve una lista de los casos obtenidos o null, si no encuentra.
-    public ArrayList<Caso> mostrarAlertas() {
-        
-        // verificar casos
-        if (cantidad == 0) { return null; }
+    public ArrayList<PrioridadCaso> recomendacionBusqueda() {
+        return recomendacionBusqueda(LocalDateTime.now());
+    }
 
-        LocalDate hoy = LocalDate.now();
-        boolean hayAlertas = false;
-        ArrayList<Caso> resultado = new ArrayList<>();
+    public ArrayList<PrioridadCaso> recomendacionBusqueda(LocalDateTime referencia) {
+        return obtenerRecomendaciones(referencia, 0, 24);
+    }
 
-        for (int i = 0; i < cantidad; i++) {
-            String estado = casos.get(i).getEstado();
+    public ArrayList<PrioridadCaso> recomendacionAnalisisYBusqueda() {
+        return recomendacionAnalisisYBusqueda(LocalDateTime.now());
+    }
 
-            if (!estado.equalsIgnoreCase("Cerrado")) {
-                try {
-                    LocalDate fechaDesaparicion = LocalDate.parse(casos.get(i).getFechaDesaparicion());
-                    long diasTranscurridos = ChronoUnit.DAYS.between(fechaDesaparicion, hoy);
-                    if (diasTranscurridos > 30) {
+    public ArrayList<PrioridadCaso> recomendacionAnalisisYBusqueda(LocalDateTime referencia) {
+        return obtenerRecomendaciones(referencia, 24, 48);
+    }
 
-                        resultado.add(casos.get(i));
+    public ArrayList<PrioridadCaso> recomendacionAnalisis() {
+        return recomendacionAnalisis(LocalDateTime.now());
+    }
 
-                        hayAlertas = true;
-                    }
-                } catch (Exception e) {
-                    // Si el formato de fecha no es AAAA-MM-DD exacto, no se genera una alerta.
-                }
-            }
+    public ArrayList<PrioridadCaso> recomendacionAnalisis(LocalDateTime referencia) {
+        return obtenerRecomendaciones(referencia, 48, Double.POSITIVE_INFINITY);
+    }
+
+    private ArrayList<PrioridadCaso> obtenerRecomendaciones(LocalDateTime referencia,
+                                                             double limiteInferior,
+                                                             double limiteSuperior) {
+        ArrayList<PrioridadCaso> resultado = new ArrayList<>();
+        if (referencia == null) {
+            return resultado;
         }
 
-        if (!hayAlertas) { return null; }
+        int limiteCasos = Math.min(cantidad, casos.size());
+        for (int i = 0; i < limiteCasos; i++) {
+            Caso caso = casos.get(i);
+            if (caso == null || caso.getEstado() == null
+                    || caso.getEstado().equalsIgnoreCase("Cerrado")) {
+                continue;
+            }
+
+            PrioridadCaso prioridad = calcularPrioridad(caso, referencia);
+                boolean superaLimiteInferior = limiteInferior == 0
+                    ? prioridad != null && prioridad.getHorasAjustadas() >= limiteInferior
+                    : prioridad != null && prioridad.getHorasAjustadas() > limiteInferior;
+                if (superaLimiteInferior
+                    && prioridad.getHorasAjustadas() <= limiteSuperior) {
+                resultado.add(prioridad);
+            }
+        }
         return resultado;
+    }
+
+    private PrioridadCaso calcularPrioridad(Caso caso, LocalDateTime referencia) {
+        if (caso.getHoraDesaparicion() == null || caso.getHoraDesaparicion().trim().isEmpty()) {
+            return null;
+        }
+
+        try {
+            LocalDateTime desaparicion = LocalDate.parse(caso.getFechaDesaparicion())
+                    .atTime(LocalTime.parse(caso.getHoraDesaparicion()));
+            Duration transcurrido = Duration.between(desaparicion, referencia);
+            if (transcurrido.isNegative()) {
+                return null;
+            }
+
+            double horasTranscurridas = transcurrido.toMillis() / 3600000.0;
+            int ajuste = 0;
+            ArrayList<String> motivos = new ArrayList<>();
+            if (caso.getEdad() < 16) {
+                ajuste += 2;
+                motivos.add("menor de 16 (-2 h)");
+            }
+            if (caso.getEdad() > 50) {
+                ajuste += 2;
+                motivos.add("mayor de 50 (-2 h)");
+            }
+            if ("Enfermo".equalsIgnoreCase(caso.getSalud())) {
+                ajuste += 2;
+                motivos.add("Enfermo (-2 h)");
+            } else if ("Gravemente Enfermo".equalsIgnoreCase(caso.getSalud())) {
+                ajuste += 4;
+                motivos.add("Gravemente Enfermo (-4 h)");
+            }
+
+            double horasAjustadas = Math.max(0, horasTranscurridas - ajuste);
+            return new PrioridadCaso(caso, horasTranscurridas, ajuste,
+                    horasAjustadas, motivos);
+        } catch (DateTimeParseException | NullPointerException e) {
+            return null;
+        }
+    }
+
+    private boolean saludValida(String salud) {
+        return "Sano".equals(salud) || "Enfermo".equals(salud)
+                || "Gravemente Enfermo".equals(salud)
+                || "No confirmado".equals(salud);
+    }
+
+    public static final class PrioridadCaso {
+        private final Caso caso;
+        private final double horasTranscurridas;
+        private final int ajusteHoras;
+        private final double horasAjustadas;
+        private final ArrayList<String> motivosAjuste;
+
+        private PrioridadCaso(Caso caso, double horasTranscurridas, int ajusteHoras,
+                              double horasAjustadas, ArrayList<String> motivosAjuste) {
+            this.caso = caso;
+            this.horasTranscurridas = horasTranscurridas;
+            this.ajusteHoras = ajusteHoras;
+            this.horasAjustadas = horasAjustadas;
+            this.motivosAjuste = motivosAjuste;
+        }
+
+        public Caso getCaso() { return caso; }
+        public double getHorasTranscurridas() { return horasTranscurridas; }
+        public int getAjusteHoras() { return ajusteHoras; }
+        public double getHorasAjustadas() { return horasAjustadas; }
+        public String getMotivosAjuste() {
+            return motivosAjuste.isEmpty() ? "Sin ajuste" : String.join(", ", motivosAjuste);
+        }
     }
 
     // Devuelve un codigo disponible para el siguiente caso
@@ -237,6 +343,5 @@ public class ModuloCasos {
 
     }
 
-    public void conectarEvidencias(GestionEvidencias gestionEvidencias) {}
 
 }

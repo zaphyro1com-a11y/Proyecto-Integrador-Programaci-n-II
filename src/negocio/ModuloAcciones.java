@@ -60,12 +60,10 @@ public class ModuloAcciones {
     }
 
     // Devuelve un arreglo estatico con todas las acciones del modulo
-    public AccionBusqueda[] consultar() {
+    public ArrayList<AccionBusqueda> consultar() {
         if (cantidad == 0) return null;
-        
-        AccionBusqueda[] resultado = acciones.toArray(new AccionBusqueda[0]);
 
-        return resultado;
+        return acciones;
 
     }
 

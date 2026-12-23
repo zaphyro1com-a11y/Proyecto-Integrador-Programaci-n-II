@@ -67,13 +67,11 @@ public class GestionEvidencias {
     }
 
     // Devuelve una lista con todas las evidencias
-    public Evidencia[] consultar() {
+    public ArrayList<Evidencia> consultar() {
 
         if (cantidad == 0) { return null; }
 
-        Evidencia[] resultado = evidencias.toArray(new Evidencia[0]);
-
-        return resultado;
+        return evidencias;
 
     }
 

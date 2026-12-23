@@ -79,11 +79,10 @@ public class ModuloAvistamientos {
     }
 
     // Devuelve un arreglo Estatico de avistamientos.
-    public Avistamiento[] consultar() {
+    public ArrayList<Avistamiento> consultar() {
         if (cantidad == 0) return null;
 
-        Avistamiento[] resultado = avistamientos.toArray(new Avistamiento[0]);
-        return resultado;
+        return avistamientos;
     }
     
     // Recibe el codigo de un avistamiento y modifica su estado. Devuelve 0 si tuvo exito o -1 si falló
@@ -148,6 +147,7 @@ public class ModuloAvistamientos {
         if(avistamiento == null) {return -1;}
 
         if(avistamientos.remove(avistamiento)){
+            cantidad--;
             return 1;
 
         }else { return -1; }

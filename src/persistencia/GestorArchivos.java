@@ -72,6 +72,9 @@ public class GestorArchivos {
                 objeto.get("edad").getAsInt(),
                 objeto.get("caracteristicas").getAsString(),
                 objeto.get("fechaDesaparicion").getAsString(),
+                obtenerTextoOpcional(objeto, "horaDesaparicion"),
+                obtenerTextoOpcional(objeto, "fechaHoraRegistro"),
+                obtenerTextoOpcional(objeto, "salud"),
                 objeto.get("lugar").getAsString(),
                 objeto.get("contactoFamiliar").getAsString(),
                 objeto.get("provincia").getAsString(),
@@ -79,6 +82,11 @@ public class GestorArchivos {
                 fechas,
                 motivos);
         return caso;
+    }
+
+    private static String obtenerTextoOpcional(JsonObject objeto, String campo) {
+        JsonElement valor = objeto.get(campo);
+        return valor == null || valor.isJsonNull() ? null : valor.getAsString();
     }
 
     public static boolean saveArrayList(ArrayList<?> lista, String nombreArchivo) {
