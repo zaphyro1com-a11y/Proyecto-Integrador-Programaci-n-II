@@ -6,6 +6,8 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 
+<!--? Pantalla de inicio de Sesion -->
+
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="interfaz.gui.controladores.accesoSistema"
       alignment="CENTER" spacing="18" prefWidth="480" prefHeight="580"

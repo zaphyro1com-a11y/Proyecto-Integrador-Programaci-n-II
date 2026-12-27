@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
+<!--? Pantalla de registro de usuario admin -->
+
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="interfaz.gui.controladores.usuarioSesion"
       alignment="CENTER" spacing="18" prefWidth="480" prefHeight="420"
