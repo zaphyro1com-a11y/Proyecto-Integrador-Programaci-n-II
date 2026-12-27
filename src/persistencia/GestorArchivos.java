@@ -6,7 +6,10 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.IOException;
@@ -20,8 +23,93 @@ import modelo.avistamientos.Avistamiento;
 import modelo.busquedas.AccionBusqueda;
 import modelo.casos.Caso;
 import modelo.evidencias.Evidencia;
+import modelo.users.Administrador;
+import modelo.users.Analista;
+import modelo.users.Cliente;
+import modelo.users.Investigador;
+import modelo.users.Usuario;
 
 public class GestorArchivos {
+
+    public static ArrayList<Usuario> cargarUsuarios() {
+        Type tipoLista = new TypeToken<ArrayList<Usuario>>() {}.getType();
+        Path rutaArchivo = Path.of("recursos", "usuarios.json");
+        if (Files.notExists(rutaArchivo)) return new ArrayList<>();
+
+        try {
+            String json = Files.readString(rutaArchivo, StandardCharsets.UTF_8);
+            JsonElement contenido = JsonParser.parseString(json);
+            if (!contenido.isJsonArray()) {
+                throw new IllegalStateException("El archivo de usuarios debe contener una lista JSON.");
+            }
+            return crearGsonUsuarios().fromJson(contenido, tipoLista);
+        } catch (IOException | JsonParseException e) {
+            throw new IllegalStateException("No se pudieron cargar los usuarios.", e);
+        }
+    }
+
+    public static boolean guardarUsuarios(ArrayList<Usuario> usuarios) {
+        Type tipoLista = new TypeToken<ArrayList<Usuario>>() {}.getType();
+        Path rutaArchivo = Path.of("recursos", "usuarios.json");
+
+        try {
+            Files.createDirectories(rutaArchivo.getParent());
+            String json = crearGsonUsuarios().toJson(usuarios, tipoLista);
+            Files.write(rutaArchivo, json.getBytes(StandardCharsets.UTF_8),
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private static Gson crearGsonUsuarios() {
+        return new GsonBuilder()
+                .registerTypeAdapter(Usuario.class, new JsonSerializer<Usuario>() {
+                    @Override
+                    public JsonElement serialize(Usuario usuario, Type tipo,
+                                                JsonSerializationContext contexto) {
+                        JsonObject objeto = contexto.serialize(usuario, usuario.getClass()).getAsJsonObject();
+                        objeto.addProperty("tipoUsuario", obtenerTipoUsuario(usuario));
+                        return objeto;
+                    }
+                })
+                .registerTypeAdapter(Usuario.class, new JsonDeserializer<Usuario>() {
+                    @Override
+                    public Usuario deserialize(JsonElement elemento, Type tipo,
+                                              JsonDeserializationContext contexto) throws JsonParseException {
+                        JsonObject objeto = elemento.getAsJsonObject();
+                        JsonElement tipoUsuario = objeto.get("tipoUsuario");
+                        if (tipoUsuario == null || tipoUsuario.isJsonNull()) {
+                            throw new JsonParseException("Falta el tipo de usuario en usuarios.json");
+                        }
+
+                        Class<? extends Usuario> clase = obtenerClaseUsuario(tipoUsuario.getAsString());
+                        return contexto.deserialize(elemento, clase);
+                    }
+                })
+                .setPrettyPrinting()
+                .create();
+    }
+
+    private static String obtenerTipoUsuario(Usuario usuario) {
+        if (usuario instanceof Administrador) return "ADMINISTRADOR";
+        if (usuario instanceof Investigador) return "INVESTIGADOR";
+        if (usuario instanceof Analista) return "ANALISTA";
+        if (usuario instanceof Cliente) return "CLIENTE";
+        throw new IllegalArgumentException("Tipo de usuario no soportado: " + usuario.getClass().getName());
+    }
+
+    private static Class<? extends Usuario> obtenerClaseUsuario(String tipoUsuario) {
+        switch (tipoUsuario) {
+            case "ADMINISTRADOR": return Administrador.class;
+            case "INVESTIGADOR": return Investigador.class;
+            case "ANALISTA": return Analista.class;
+            case "CLIENTE": return Cliente.class;
+            default: throw new JsonParseException("Tipo de usuario desconocido: " + tipoUsuario);
+        }
+    }
 
     public static ArrayList<Caso> cargarCasos() {
         Type tipoLista = new TypeToken<ArrayList<Caso>>() {}.getType();

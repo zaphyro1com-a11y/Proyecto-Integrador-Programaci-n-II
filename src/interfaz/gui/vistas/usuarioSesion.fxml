@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.usuarioSesion"
+      alignment="CENTER" spacing="18" prefWidth="480" prefHeight="420"
+      style="-fx-background-color: #edf2ef;">
+    <padding>
+        <Insets top="40" right="48" bottom="40" left="48"/>
+    </padding>
+    <Label text="SESIÓN ACTIVA"
+           style="-fx-text-fill: #28735b; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+    <Label text="Bienvenido al sistema"
+           style="-fx-text-fill: #172a24; -fx-font-size: 27px; -fx-font-weight: bold;"/>
+    <VBox spacing="12" maxWidth="320"
+          style="-fx-background-color: white; -fx-padding: 22; -fx-background-radius: 6;">
+        <Label text="Nombre" style="-fx-text-fill: #61736b; -fx-font-size: 12px;"/>
+        <Label fx:id="nombre" style="-fx-text-fill: #172a24; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Label text="Correo electrónico" style="-fx-text-fill: #61736b; -fx-font-size: 12px;"/>
+        <Label fx:id="correo" style="-fx-text-fill: #172a24; -fx-font-size: 14px;"/>
+        <Label text="Identificador" style="-fx-text-fill: #61736b; -fx-font-size: 12px;"/>
+        <Label fx:id="identificador" style="-fx-text-fill: #172a24; -fx-font-size: 14px;"/>
+        <Label text="Tipo de cuenta" style="-fx-text-fill: #61736b; -fx-font-size: 12px;"/>
+        <Label fx:id="tipo" style="-fx-text-fill: #172a24; -fx-font-size: 14px;"/>
+    </VBox>
+</VBox>

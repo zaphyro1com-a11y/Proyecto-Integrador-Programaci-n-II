@@ -4,40 +4,11 @@ import javax.swing.JOptionPane;
 
 public class Administrador extends Usuario {
 
-    private int numerodeSolicitudesUsuarios;
 
-    public Administrador(String idUser, String nombre, String correo, String contrasena, int numerodeSolicitudesUsuarios) {
+    public Administrador(int idUser, String nombre, String correo, String contrasena) {
         super(idUser, nombre, correo, contrasena);
-        this.numerodeSolicitudesUsuarios = Math.max(0, numerodeSolicitudesUsuarios);
     }
 
-    public void validarSolicitud() {
-        if (!isActivo()) {
-            JOptionPane.showMessageDialog(null, "Debe iniciar sesión como administrador para validar solicitudes.");
-            return;
-        }
-        if (this.numerodeSolicitudesUsuarios <= 0) {
-            JOptionPane.showMessageDialog(null, "No hay solicitudes pendientes por validar.");
-            return;
-        }
-        this.numerodeSolicitudesUsuarios--;
-        JOptionPane.showMessageDialog(null,
-                "Solicitud validada correctamente. Solicitudes pendientes: " + this.numerodeSolicitudesUsuarios);
-    }
-
-    public void rechazarSolicitud() {
-        if (!isActivo()) {
-            JOptionPane.showMessageDialog(null, "Debe iniciar sesión como administrador para rechazar solicitudes.");
-            return;
-        }
-        if (this.numerodeSolicitudesUsuarios <= 0) {
-            JOptionPane.showMessageDialog(null, "No hay solicitudes pendientes por rechazar.");
-            return;
-        }
-        this.numerodeSolicitudesUsuarios--;
-        JOptionPane.showMessageDialog(null,
-                "Solicitud rechazada. Solicitudes pendientes: " + this.numerodeSolicitudesUsuarios);
-    }
 
     public void gestionarCasos() {
         if (!isActivo()) {
@@ -84,12 +55,5 @@ public class Administrador extends Usuario {
         }
     }
 
-    public void consultarHistorial() {
-        if (!isActivo()) {
-            JOptionPane.showMessageDialog(null, "Debe iniciar sesión como administrador para consultar el historial.");
-            return;
-        }
-        JOptionPane.showMessageDialog(null,
-                "Consultando historial del sistema.\nSolicitudes de usuarios registradas: " + this.numerodeSolicitudesUsuarios);
-    }
+
 }

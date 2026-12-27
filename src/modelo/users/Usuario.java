@@ -4,13 +4,13 @@ import javax.swing.*;
 
 public class Usuario {
 
-    private String idUser; //Identificador Unico del usuario
+    private int idUser; //Identificador Unico del usuario
     private String nombre; //Nombre del usuario
     private String correo; // Correo utilizado para iniciar sesion
     private String contrasena; // Contraseña del usuario para que pueda ingresar
     private boolean activo; // Saber si la cuenta esta activa o no
 
-    public Usuario(String idUser, String nombre, String correo, String contrasena) {
+    public Usuario(int idUser, String nombre, String correo, String contrasena) {
         this.idUser = idUser;
         setNombre(nombre);
         setCorreo(correo);
@@ -26,10 +26,12 @@ public class Usuario {
 
         return false;
     }
+
     public void cerrarSesion(){
         this.activo = false;
         JOptionPane.showMessageDialog(null,"Se ha cerrado sesion exitosamente");
     }
+
     public void consultarCaso(){
         //Pendiente de implementar
     }
@@ -42,7 +44,7 @@ public class Usuario {
         return nombre;
     }
 
-    public String getIdUser() {
+    public int getIdUser() {
         return idUser;
     }
 

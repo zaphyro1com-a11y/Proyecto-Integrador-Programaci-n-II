@@ -1,0 +1,10 @@
+[
+  {
+    "idUser": 1,
+    "nombre": "Leonardo F.",
+    "correo": "correo1@gmail.com",
+    "contrasena": "admin",
+    "activo": false,
+    "tipoUsuario": "ADMINISTRADOR"
+  }
+]

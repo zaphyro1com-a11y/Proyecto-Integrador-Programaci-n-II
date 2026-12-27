@@ -4,32 +4,10 @@ import javax.swing.*;
 
 public class Cliente extends Usuario{
 
-    private boolean llavedeAcceso;
 
-    public Cliente(String idUser, String nombre, String correo, String contrasena, boolean llavedeAcceso) {
+    public Cliente(int idUser, String nombre, String correo, String contrasena) {
         super(idUser, nombre, correo, contrasena);
-        this.llavedeAcceso = false;
-    }
-
-    public void solicitarAcceso(){
-        if (!isActivo()) {
-            JOptionPane.showMessageDialog(null, "Debe iniciar sesión para solicitar acceso.");
-            return;
-        }
-        if (this.llavedeAcceso) {
-            JOptionPane.showMessageDialog(null, "Ya posee llave de acceso habilitada.");
-        } else {
-            JOptionPane.showMessageDialog(null, "Solicitud de acceso enviada para el usuario " + getNombre() + ".");
-        }
-    }
-
-    public void verEstadoSolicitud(){
-        if (!isActivo()) {
-            JOptionPane.showMessageDialog(null, "Debe iniciar sesión para ver el estado de su solicitud.");
-            return;
-        }
-        String estado = this.llavedeAcceso ? "APROBADA (Acceso activo)" : "PENDIENTE / SIN ACCESO";
-        JOptionPane.showMessageDialog(null, "Estado de solicitud de " + getNombre() + ": " + estado);
+    
     }
 
     public boolean verConsultarInformacion(){
@@ -68,10 +46,6 @@ public class Cliente extends Usuario{
         if (idCaso != null && !idCaso.isBlank()) {
             JOptionPane.showMessageDialog(null, "Solicitud de avistamientos registrada para el caso #" + idCaso.trim() + ".");
         }
-    }
-
-    public boolean getLlaveDeAcceso(){
-        return llavedeAcceso;
     }
 
 }

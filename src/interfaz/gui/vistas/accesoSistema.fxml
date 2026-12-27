@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.accesoSistema"
+      alignment="CENTER" spacing="18" prefWidth="480" prefHeight="580"
+      style="-fx-background-color: #edf2ef;">
+    <padding>
+        <Insets top="42" right="48" bottom="42" left="48"/>
+    </padding>
+    <Label text="GESTIÓN DE DATOS"
+           style="-fx-text-fill: #28735b; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+    <Label fx:id="titulo" text="Acceso al sistema"
+           style="-fx-text-fill: #172a24; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+    <Label fx:id="mensaje" text="Inicia sesión con tu correo electrónico"
+           wrapText="true" maxWidth="320" alignment="CENTER"
+           style="-fx-text-fill: #61736b; -fx-font-size: 14px;"/>
+       <VBox fx:id="grupoNombre" spacing="7" maxWidth="320" visible="false" managed="false">
+        <Label text="Nombre" style="-fx-text-fill: #263a32; -fx-font-weight: bold;"/>
+        <TextField fx:id="nombre" promptText="Nombre completo" prefHeight="42"
+                               onAction="#continuar"/>
+    </VBox>
+    <VBox spacing="7" maxWidth="320">
+        <Label text="Correo electrónico" style="-fx-text-fill: #263a32; -fx-font-weight: bold;"/>
+        <TextField fx:id="correo" promptText="nombre@correo.com" prefHeight="42"
+                   onAction="#continuar"/>
+    </VBox>
+    <VBox spacing="7" maxWidth="320">
+        <Label text="Contraseña" style="-fx-text-fill: #263a32; -fx-font-weight: bold;"/>
+        <PasswordField fx:id="contrasena" promptText="Ingresa tu contraseña"
+                       prefHeight="42" onAction="#continuar"/>
+    </VBox>
+    <Button fx:id="accion" text="Iniciar sesión" onAction="#continuar"
+            prefWidth="320" prefHeight="46"
+            style="-fx-background-color: #28735b; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+    <Label fx:id="feedback" text="" wrapText="true" maxWidth="320" minHeight="20"
+           style="-fx-text-fill: #a33b32; -fx-font-size: 13px;"/>
+</VBox>
