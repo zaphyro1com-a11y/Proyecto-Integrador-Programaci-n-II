@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.AvistamientosController"
+      spacing="12" styleClass="module-view">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Avistamientos" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar lista" onAction="#actualizarLista" styleClass="secondary-button"/>
+    </HBox>
+    <TitledPane fx:id="panelRegistro" text="Registrar avistamiento" expanded="false" styleClass="form-panel">
+        <content>
+            <GridPane hgap="10" vgap="8" styleClass="form-grid">
+                <Label text="Código del caso" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="codigoCaso" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Fecha" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="fecha" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Descripción" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="descripcion" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                <Label text="Lugar" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="lugar" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Hora (opcional)" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="hora" promptText="HH:mm" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label text="Contacto (opcional)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="contacto" promptText="10 dígitos" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Button text="Registrar" onAction="#registrar" styleClass="primary-button" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+            </GridPane>
+        </content>
+    </TitledPane>
+    <TitledPane fx:id="panelGestion" text="Revisión y consulta" expanded="false" styleClass="form-panel">
+        <content>
+            <VBox spacing="8" styleClass="form-grid">
+                <HBox fx:id="controlesRevision" alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Código del avistamiento"/>
+                    <TextField fx:id="codigoAvistamiento" promptText="Código"/>
+                    <Label text="Estado"/>
+                    <ComboBox fx:id="estado" promptText="Selecciona"/>
+                    <Button fx:id="botonActualizar" text="Actualizar estado" onAction="#actualizarEstado"/>
+                </HBox>
+                <HBox fx:id="controlesDuplicados" spacing="8">
+                    <Button fx:id="botonDuplicados" text="Descartar duplicados" onAction="#descartarDuplicados"/>
+                    <Button fx:id="botonEliminar" text="Eliminar descartado" onAction="#eliminarDescartado"/>
+                </HBox>
+                <HBox fx:id="controlesCaso" alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Código del caso"/>
+                    <TextField fx:id="filtroCaso" promptText="Código de caso"/>
+                    <Button fx:id="botonPorCaso" text="Ver por caso" onAction="#consultarPorCaso"/>
+                </HBox>
+            </VBox>
+        </content>
+    </TitledPane>
+    <Label fx:id="feedback" styleClass="feedback" wrapText="true"/>
+    <TableView fx:id="tablaAvistamientos" VBox.vgrow="ALWAYS"/>
+</VBox>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.CasosController"
+      spacing="12" styleClass="module-view">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Casos" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar lista" onAction="#actualizarLista" styleClass="operation-button secondary-button"/>
+    </HBox>
+    <TabPane fx:id="seccionesCasos" VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="Gestión de casos" closable="false">
+                <content>
+                    <VBox spacing="10" styleClass="case-tab-content">
+                        <TitledPane fx:id="panelRegistro" text="Registrar caso" expanded="false" styleClass="form-panel">
+                            <content>
+                                <GridPane hgap="10" vgap="8" styleClass="form-grid">
+                                    <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="nombre" promptText="Nombre completo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                    <Label text="Edad" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="edad" promptText="0 a 110" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                    <Label text="Características" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="caracteristicas" promptText="Separa las características con comas" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                                    <Label text="Fecha" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <DatePicker fx:id="fecha" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                    <Label text="Hora" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="hora" promptText="HH:mm" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                    <Label text="Salud" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <ComboBox fx:id="salud" promptText="Selecciona" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    <Label text="Provincia" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="provincia" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                                    <Label text="Lugar" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="lugar" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                    <Label text="Contacto" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="contacto" promptText="10 dígitos" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+                                    <Button text="Registrar" onAction="#registrarCaso" styleClass="operation-button primary-button" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+                                </GridPane>
+                            </content>
+                        </TitledPane>
+                        <TitledPane fx:id="panelHerramientas" text="Búsqueda y actualización" expanded="false" styleClass="form-panel">
+                            <content>
+                                <GridPane hgap="10" vgap="8" styleClass="form-grid">
+                                    <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="codigo" promptText="Código de caso" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                    <Label text="Nuevo estado" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                    <ComboBox fx:id="estado" promptText="Selecciona" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                    <Label text="Motivo del cambio" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="motivo" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                                    <Label text="Filtro" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <ComboBox fx:id="tipoBusqueda" promptText="Tipo de búsqueda" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                    <Label text="Estado" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="estadoFiltro" promptText="Estado" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                    <Label text="Provincia" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="provinciaFiltro" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    <Label text="Código para búsqueda" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                    <TextField fx:id="codigoFiltro" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                                    <FlowPane hgap="12" vgap="10" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="4">
+                                        <Button fx:id="botonDetalle" text="Ver detalle seleccionado" onAction="#verDetalle" styleClass="operation-button"/>
+                                        <Button fx:id="botonActualizar" text="Actualizar estado" onAction="#actualizarCaso" styleClass="operation-button"/>
+                                        <Button fx:id="botonBuscar" text="Buscar" onAction="#buscarCasos" styleClass="operation-button"/>
+                                        <Button text="Limpiar filtro" onAction="#limpiarFiltro" styleClass="operation-button secondary-button"/>
+                                    </FlowPane>
+                                </GridPane>
+                            </content>
+                        </TitledPane>
+                        <TableView fx:id="tablaCasos" VBox.vgrow="ALWAYS"/>
+                        <TextArea fx:id="detalle" editable="false" wrapText="true" prefRowCount="3" promptText="Selecciona un caso para consultar su información."/>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab fx:id="pestanaRecomendaciones" text="Recomendaciones" closable="false">
+                <content>
+                    <VBox spacing="12" styleClass="case-tab-content">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="Prioridad de atención" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Actualizar recomendaciones" onAction="#actualizarRecomendaciones" styleClass="operation-button secondary-button"/>
+                        </HBox>
+                        <TextArea fx:id="recomendaciones" editable="false" wrapText="true" VBox.vgrow="ALWAYS" promptText="Pulsa Actualizar recomendaciones para calcular los grupos de atención."/>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+    <Label fx:id="feedback" styleClass="feedback" wrapText="true"/>
+</VBox>

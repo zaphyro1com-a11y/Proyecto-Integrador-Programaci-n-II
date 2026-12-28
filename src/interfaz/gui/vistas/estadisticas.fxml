@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.EstadisticasController"
+      spacing="16" styleClass="module-view">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Estadísticas" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar" onAction="#actualizar" styleClass="secondary-button"/>
+    </HBox>
+    <GridPane hgap="12" vgap="12" styleClass="stats-grid">
+        <VBox spacing="5" styleClass="stat-tile" GridPane.rowIndex="0" GridPane.columnIndex="0">
+            <Label text="Casos" styleClass="stat-label"/><Label fx:id="totalCasos" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-tile" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <Label text="Avistamientos" styleClass="stat-label"/><Label fx:id="totalAvistamientos" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-tile" GridPane.rowIndex="0" GridPane.columnIndex="2">
+            <Label text="Acciones" styleClass="stat-label"/><Label fx:id="totalAcciones" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="5" styleClass="stat-tile" GridPane.rowIndex="0" GridPane.columnIndex="3">
+            <Label text="Evidencias" styleClass="stat-label"/><Label fx:id="totalEvidencias" text="0" styleClass="stat-value"/>
+        </VBox>
+    </GridPane>
+    <HBox spacing="24" styleClass="stats-section">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Casos por estado" styleClass="section-title"/>
+            <Label fx:id="casosAbiertos" text="Abierto: 0"/>
+            <Label fx:id="casosSeguimiento" text="En seguimiento: 0"/>
+            <Label fx:id="casosCerrados" text="Cerrado: 0"/>
+        </VBox>
+        <VBox fx:id="seccionEvidencias" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Evidencias por estado" styleClass="section-title"/>
+            <Label fx:id="evidenciasPendientes" text="Pendiente: 0"/>
+            <Label fx:id="evidenciasVerificadas" text="Verificada: 0"/>
+            <Label fx:id="evidenciasDescartadas" text="Descartada: 0"/>
+        </VBox>
+    </HBox>
+    <Label fx:id="feedback" styleClass="feedback" wrapText="true"/>
+</VBox>

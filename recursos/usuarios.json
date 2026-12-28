@@ -4,7 +4,47 @@
     "nombre": "Leonardo F.",
     "correo": "correo1@gmail.com",
     "contrasena": "admin",
+    "activo": true,
+    "tipoUsuario": "ADMINISTRADOR"
+  },
+  {
+    "idUser": 2,
+    "nombre": "Matheo Cañarejo",
+    "correo": "mc@gmail.com",
+    "contrasena": "cliente",
+    "activo": false,
+    "tipoUsuario": "CLIENTE"
+  },
+  {
+    "idUser": 3,
+    "nombre": "Rut C",
+    "correo": "rc@gmail.com",
+    "contrasena": "analista",
+    "activo": false,
+    "tipoUsuario": "ANALISTA"
+  },
+  {
+    "idUser": 4,
+    "nombre": "Sebastian P",
+    "correo": "sp@gmail.com",
+    "contrasena": "investigador",
+    "activo": false,
+    "tipoUsuario": "INVESTIGADOR"
+  },
+  {
+    "idUser": 5,
+    "nombre": "Gabriel R",
+    "correo": "gr@gmail.com",
+    "contrasena": "admin",
     "activo": false,
     "tipoUsuario": "ADMINISTRADOR"
+  },
+  {
+    "idUser": 6,
+    "nombre": "Cliente_1",
+    "correo": "cliente@gmail.com",
+    "contrasena": "cliente",
+    "activo": false,
+    "tipoUsuario": "CLIENTE"
   }
 ]

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="interfaz.gui.controladores.AccionesController"
+      spacing="12" styleClass="module-view">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Acciones de búsqueda" styleClass="module-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar lista" onAction="#actualizarLista" styleClass="secondary-button"/>
+    </HBox>
+    <TitledPane fx:id="panelRegistro" text="Registrar acción" expanded="false" styleClass="form-panel">
+        <content>
+            <GridPane hgap="10" vgap="8" styleClass="form-grid">
+                <Label text="Código del caso" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="codigoCaso" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Actividad" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="actividad" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Zona" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="zona" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Responsable" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="responsable" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="Fecha prevista" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="fecha" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Button text="Registrar" onAction="#registrar" styleClass="primary-button" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+        </content>
+    </TitledPane>
+    <TitledPane fx:id="panelActualizacion" text="Actualizar acción" expanded="false" styleClass="form-panel">
+        <content>
+            <GridPane hgap="10" vgap="8" styleClass="form-grid">
+                <Label text="Código de acción" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="codigoAccion" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="estado" promptText="Selecciona" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Resultado o avance" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="resultado" promptText="Opcional; vacío conserva el actual" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+                <Button fx:id="botonActualizar" text="Guardar actualización" onAction="#actualizar" styleClass="primary-button" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+        </content>
+    </TitledPane>
+    <Label fx:id="feedback" styleClass="feedback" wrapText="true"/>
+    <TableView fx:id="tablaAcciones" VBox.vgrow="ALWAYS"/>
+</VBox>
