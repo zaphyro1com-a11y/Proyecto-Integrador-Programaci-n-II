@@ -1,11 +1,14 @@
 package interfaz.terminal.vistas;
 
+import interfaz.terminal.PermisosTerminal;
+import interfaz.terminal.PermisosTerminal.Modulo;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 import modelo.busquedas.AccionBusqueda;
 import modelo.busquedas.AccionBusqueda.estadosAcciones;
 import modelo.casos.Caso;
+import modelo.users.Usuario;
 import negocio.ModuloAcciones;
 import negocio.ModuloCasos;
 import utilidades.LectorConsola;
@@ -13,13 +16,17 @@ import utilidades.LectorConsola;
 public class VistaAcciones {
 
     public static void moduloAcciones(Scanner teclado, ModuloCasos casos,
-            ModuloAcciones acciones) {
-        int opcion = 0;
-        while (opcion != Menus.numOpcionesMenuAcciones) {
-            Menus.menuPrincipalAcciones();
-            opcion = LectorConsola.leerInt(teclado, "Opcion >> ",
-                    "Ingrese un numero entre 1-" + Menus.numOpcionesMenuAcciones,
-                    1, Menus.numOpcionesMenuAcciones);
+            ModuloAcciones acciones, Usuario usuario) {
+        if (!PermisosTerminal.puedeAccederModulo(usuario, Modulo.ACCIONES)) {
+            System.out.println("No tiene permisos para acceder a Acciones.");
+            return;
+        }
+        int[] opciones = PermisosTerminal.opcionesModulo(usuario, Modulo.ACCIONES);
+        while (true) {
+            Menus.menuPrincipalAcciones(opciones);
+            int seleccion = LectorConsola.leerInt(teclado, "Opcion >> ",
+                    "Ingrese un numero entre 1-" + opciones.length, 1, opciones.length);
+            int opcion = opciones[seleccion - 1];
             switch (opcion) {
                 case 1:
                     registrar(teclado, casos, acciones);
@@ -30,6 +37,8 @@ public class VistaAcciones {
                 case 3:
                     actualizar(teclado, acciones);
                     break;
+                case 4:
+                    return;
                 default:
                     break;
             }

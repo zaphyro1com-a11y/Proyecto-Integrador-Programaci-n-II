@@ -7,4 +7,7 @@ public class Investigador extends Usuario {
         super(idUser, nombre, correo, contrasena);
     }
 
+    @Override
+    public String getUserClass(){ return "Investigador"; }
+
 }

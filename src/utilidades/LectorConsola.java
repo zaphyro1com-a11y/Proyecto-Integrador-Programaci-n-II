@@ -48,7 +48,6 @@ public class LectorConsola {
         return teclado.nextLine().trim();
     }
     
-
     //* Leer Fechas */
     // Lee una fecha valida en formato ISO AAAA-MM-DD, compatible con LocalDate.
     public static String leerFecha(Scanner teclado, String mensaje){
@@ -121,5 +120,17 @@ public class LectorConsola {
         }
 
     }
+
+    //* Leer correos electronicos */
+    public static String leerCorreo(Scanner teclado, String mensaje) {
+    while (true) {
+        System.out.print(mensaje);
+        String texto = teclado.nextLine().trim();
+        if (texto.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            return texto;
+        }
+        System.out.println("Ingrese un correo electronico valido (por ejemplo, usuario@correo.com).");
+    }
+}
 
 }

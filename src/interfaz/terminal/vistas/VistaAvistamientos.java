@@ -1,5 +1,7 @@
 package interfaz.terminal.vistas;
 
+import interfaz.terminal.PermisosTerminal;
+import interfaz.terminal.PermisosTerminal.Modulo;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -8,6 +10,7 @@ import java.util.Scanner;
 import modelo.avistamientos.Avistamiento;
 import modelo.avistamientos.Avistamiento.estadoAvistamiento;
 import modelo.casos.Caso;
+import modelo.users.Usuario;
 import negocio.ModuloAvistamientos;
 import negocio.ModuloCasos;
 import utilidades.LectorConsola;
@@ -15,13 +18,17 @@ import utilidades.LectorConsola;
 public class VistaAvistamientos {
 
     public static void moduloAvistamientos(Scanner teclado, ModuloCasos casos,
-            ModuloAvistamientos avistamientos) {
-        int opcion = 0;
-        while (opcion != Menus.numOpcionesMenuAvistamientos) {
-            Menus.menuPrincipalAvistamientos();
-            opcion = LectorConsola.leerInt(teclado, "Opcion >> ",
-                    "Ingrese un numero entre 1-" + Menus.numOpcionesMenuAvistamientos,
-                    1, Menus.numOpcionesMenuAvistamientos);
+            ModuloAvistamientos avistamientos, Usuario usuario) {
+        if (!PermisosTerminal.puedeAccederModulo(usuario, Modulo.AVISTAMIENTOS)) {
+            System.out.println("No tiene permisos para acceder a Avistamientos.");
+            return;
+        }
+        int[] opciones = PermisosTerminal.opcionesModulo(usuario, Modulo.AVISTAMIENTOS);
+        while (true) {
+            Menus.menuPrincipalAvistamientos(opciones);
+            int seleccion = LectorConsola.leerInt(teclado, "Opcion >> ",
+                    "Ingrese un numero entre 1-" + opciones.length, 1, opciones.length);
+            int opcion = opciones[seleccion - 1];
 
             switch (opcion) {
                 case 1:
@@ -42,6 +49,8 @@ public class VistaAvistamientos {
                 case 6:
                     consultarPorCaso(teclado, casos, avistamientos);
                     break;
+                case 7:
+                    return;
                 default:
                     break;
             }

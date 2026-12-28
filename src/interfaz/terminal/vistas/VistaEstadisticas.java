@@ -1,5 +1,7 @@
 package interfaz.terminal.vistas;
 
+import interfaz.terminal.PermisosTerminal;
+import interfaz.terminal.PermisosTerminal.Modulo;
 import java.util.Scanner;
 
 import modelo.evidencias.GestionEvidencias;
@@ -7,19 +9,24 @@ import negocio.ModuloAcciones;
 import negocio.ModuloAvistamientos;
 import negocio.ModuloCasos;
 import negocio.ModuloEstadisticas;
+import modelo.users.Usuario;
 import utilidades.LectorConsola;
 
 public class VistaEstadisticas {
 
     public static void moduloEstadisticas(Scanner teclado, ModuloEstadisticas estadisticas,
             ModuloCasos casos, ModuloAvistamientos avistamientos,
-            ModuloAcciones acciones, GestionEvidencias evidencias) {
-        int opcion = 0;
-        while (opcion != Menus.numOpcionesMenuEstadisticas) {
-            Menus.menuPrincipalEstadisticas();
-            opcion = LectorConsola.leerInt(teclado, "Opcion >> ",
-                    "Ingrese un numero entre 1-" + Menus.numOpcionesMenuEstadisticas,
-                    1, Menus.numOpcionesMenuEstadisticas);
+            ModuloAcciones acciones, GestionEvidencias evidencias, Usuario usuario) {
+        if (!PermisosTerminal.puedeAccederModulo(usuario, Modulo.ESTADISTICAS)) {
+            System.out.println("No tiene permisos para acceder a Estadisticas.");
+            return;
+        }
+        int[] opciones = PermisosTerminal.opcionesModulo(usuario, Modulo.ESTADISTICAS);
+        while (true) {
+            Menus.menuPrincipalEstadisticas(opciones);
+            int seleccion = LectorConsola.leerInt(teclado, "Opcion >> ",
+                    "Ingrese un numero entre 1-" + opciones.length, 1, opciones.length);
+            int opcion = opciones[seleccion - 1];
             switch (opcion) {
                 case 1:
                     mostrarResumen(teclado, casos, avistamientos, acciones, evidencias);
@@ -30,6 +37,8 @@ public class VistaEstadisticas {
                 case 3:
                     mostrarEvidenciasPorEstado(teclado, estadisticas, evidencias);
                     break;
+                case 4:
+                    return;
                 default:
                     break;
             }

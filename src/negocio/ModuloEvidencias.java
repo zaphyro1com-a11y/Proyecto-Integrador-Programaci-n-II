@@ -42,19 +42,15 @@ public class ModuloEvidencias {
 
     // Actualiza el estado de revision de una evidencia. Devuelve 1 si hubo exito o -1 si falló
     public int actualizarEstado(int codigoEvidencia, String estado, String justificacion, String userName){
-
-        // Establecer estado
+        if (estado == null) return -1;
         if (estado.equalsIgnoreCase("Verificada")) estado = "Verificada";
-        else if (estado.equalsIgnoreCase("Decartada")) estado = "Descartada";
-        else { return -1; }
+        else if (estado.equalsIgnoreCase("Descartada")) estado = "Descartada";
+        else return -1;
 
         // Establecer fecha
         String fecha = LocalDate.now().toString();
 
-        // Actualizar info
-        gestion.revisar(codigoEvidencia, estado, justificacion, userName, fecha);
-
-        return 1;
+        return gestion.revisar(codigoEvidencia, estado, justificacion, userName, fecha);
     }
 
     // LIMPIA y CARGA evidencias al gesto de evidencias desde "evidencias.json"

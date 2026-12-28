@@ -55,5 +55,7 @@ public class Administrador extends Usuario {
         }
     }
 
+    @Override
+    public String getUserClass(){ return "Administrador"; }
 
 }

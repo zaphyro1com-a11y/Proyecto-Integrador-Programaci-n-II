@@ -48,6 +48,8 @@ public class Usuario {
         return idUser;
     }
 
+    public String getUserClass(){ return "Usuario"; }
+
     public boolean isActivo(){
         return activo;
     }

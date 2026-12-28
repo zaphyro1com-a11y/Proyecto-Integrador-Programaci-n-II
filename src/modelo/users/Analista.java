@@ -6,5 +6,7 @@ public class Analista extends Usuario {
         super(idUser, nombre, correo, contrasena);
     }
 
+    @Override
+    public String getUserClass(){ return "Analista"; }
     
 }

@@ -1,10 +1,13 @@
 package interfaz.terminal.vistas;
 
+import interfaz.terminal.PermisosTerminal;
+import interfaz.terminal.PermisosTerminal.Modulo;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 import modelo.casos.Caso;
 import modelo.evidencias.Evidencia;
+import modelo.users.Usuario;
 import negocio.ModuloCasos;
 import negocio.ModuloEvidencias;
 import utilidades.LectorConsola;
@@ -12,13 +15,17 @@ import utilidades.LectorConsola;
 public class VistaEvidencias {
 
     public static void moduloEvidencias(Scanner teclado, ModuloCasos casos,
-            ModuloEvidencias evidencias) {
-        int opcion = 0;
-        while (opcion != Menus.numOpcionesMenuEvidencias) {
-            Menus.menuPrincipalEvidencias();
-            opcion = LectorConsola.leerInt(teclado, "Opcion >> ",
-                    "Ingrese un numero entre 1-" + Menus.numOpcionesMenuEvidencias,
-                    1, Menus.numOpcionesMenuEvidencias);
+            ModuloEvidencias evidencias, Usuario usuario) {
+        if (!PermisosTerminal.puedeAccederModulo(usuario, Modulo.EVIDENCIAS)) {
+            System.out.println("No tiene permisos para acceder a Evidencias.");
+            return;
+        }
+        int[] opciones = PermisosTerminal.opcionesModulo(usuario, Modulo.EVIDENCIAS);
+        while (true) {
+            Menus.menuPrincipalEvidencias(opciones);
+            int seleccion = LectorConsola.leerInt(teclado, "Opcion >> ",
+                    "Ingrese un numero entre 1-" + opciones.length, 1, opciones.length);
+            int opcion = opciones[seleccion - 1];
             switch (opcion) {
                 case 1:
                     registrar(teclado, casos, evidencias);
@@ -26,6 +33,11 @@ public class VistaEvidencias {
                 case 2:
                     consultar(teclado, evidencias);
                     break;
+                case 3:
+                    revisar(teclado, evidencias, usuario);
+                    break;
+                case 4:
+                    return;
                 default:
                     break;
             }
@@ -91,6 +103,40 @@ public class VistaEvidencias {
             }
             System.out.println("\n ========================================= ");
         }
+        LectorConsola.pausar(teclado, "Presione ENTER para continuar");
+    }
+
+    private static void revisar(Scanner teclado, ModuloEvidencias evidencias,
+            Usuario usuario) {
+        System.out.println("==== REVISAR EVIDENCIA ====");
+        ArrayList<Evidencia> lista = evidencias.gestion.consultar();
+        if (lista == null || lista.isEmpty()) {
+            System.out.println("No hay evidencias registradas.");
+            LectorConsola.pausar(teclado, "Presione ENTER para continuar");
+            return;
+        }
+        for (Evidencia evidencia : lista) {
+            System.out.printf("Codigo %d | Caso %d | %s%n", evidencia.getCodigo(),
+                    evidencia.getCodigoCaso(), evidencia.getEstado());
+        }
+        int codigo = LectorConsola.leerInt(teclado, "Codigo de evidencia >> ");
+        if (evidencias.buscar(codigo) == null) {
+            System.out.println("No existe una evidencia con ese codigo.");
+            LectorConsola.pausar(teclado, "Presione ENTER para continuar");
+            return;
+        }
+
+        System.out.println("1. Verificada");
+        System.out.println("2. Descartada");
+        int opcion = LectorConsola.leerInt(teclado, "Estado >> ",
+                "Seleccione una opcion entre 1 y 2", 1, 2);
+        String estado = opcion == 1 ? "Verificada" : "Descartada";
+        String justificacion = LectorConsola.leerString(teclado, "Justificacion >> ");
+        int resultado = evidencias.actualizarEstado(codigo, estado, justificacion,
+                usuario.getNombre());
+        System.out.println(resultado == 1
+                ? "Evidencia revisada."
+                : "No se pudo actualizar la evidencia.");
         LectorConsola.pausar(teclado, "Presione ENTER para continuar");
     }
 }

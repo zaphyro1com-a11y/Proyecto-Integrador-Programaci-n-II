@@ -5,24 +5,28 @@ import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import interfaz.terminal.PermisosTerminal;
+import interfaz.terminal.PermisosTerminal.Modulo;
 import modelo.casos.Caso;
+import modelo.users.Usuario;
 import negocio.ModuloCasos;
 import utilidades.LectorConsola;
 
 public class VistaCasos {
 
     //* Modulo Casos
-    public static void moduloCasos(Scanner teclado, ModuloCasos casos){
+    public static void moduloCasos(Scanner teclado, ModuloCasos casos, Usuario usuario){
+        if (!PermisosTerminal.puedeAccederModulo(usuario, Modulo.CASOS)) {
+            System.out.println("No tiene permisos para acceder a Casos.");
+            return;
+        }
 
-        int opcion = 0;
-        int numOpciones = Menus.numOpcionesMenuCasos; 
-
-        while (opcion != numOpciones) {
-            
-            // Mostrar Y Leer
-            Menus.menuPrincipalCasos();
-            opcion = LectorConsola.leerInt(teclado, "Opcion >> ", "Ingrese un numero entre 1-" + numOpciones,
-                                        1, numOpciones);
+        int[] opciones = PermisosTerminal.opcionesModulo(usuario, Modulo.CASOS);
+        while (true) {
+            Menus.menuPrincipalCasos(opciones);
+            int seleccion = LectorConsola.leerInt(teclado, "Opcion >> ",
+                    "Ingrese un numero entre 1-" + opciones.length, 1, opciones.length);
+            int opcion = opciones[seleccion - 1];
 
             switch (opcion) {
 
@@ -30,25 +34,30 @@ public class VistaCasos {
                 case 1: registrarCaso(teclado, casos); break;
 
                 // Mostrar todos los casos
-                case 2: mostrarCasos(teclado, casos); break;
+                case 2:
+                    if (PermisosTerminal.esCliente(usuario)) {
+                        mostrarCasosCliente(teclado, casos);
+                    } else {
+                        mostrarCasos(teclado, casos);
+                    }
+                    break;
 
                 // Actualizar
                 case 3: actualizarCaso(teclado, casos); break;
 
                 // Buscar Casos
-                case 4: buscarCasos(teclado, casos); break;
+                case 4: buscarCasos(teclado, casos, usuario); break;
 
                 // Ver recomendaciones
                 case 5: alertasCasos(teclado, casos); break;
 
                 // Regresar
-                case 6: break;
+                case 6: return;
 
                 default: System.out.println("Opcion incorrecta.");
             }
 
         }
-
     }
 
     public static void registrarCaso(Scanner teclado, ModuloCasos casos){
@@ -227,7 +236,28 @@ public class VistaCasos {
 
     }
 
-    public static void buscarCasos(Scanner teclado, ModuloCasos casos){
+    public static void mostrarCasosCliente(Scanner teclado, ModuloCasos casos) {
+        ArrayList<Caso> registros = casos.consultar();
+        if (registros == null || registros.isEmpty()) {
+            System.out.println("No se encontraron registros de casos.");
+            LectorConsola.pausar(teclado, "Presione ENTER para continuar");
+            return;
+        }
+
+        System.out.println("==== INFORMACION PUBLICA DE CASOS ====");
+        for (Caso caso : registros) {
+            System.out.println("Codigo: " + caso.getCodigo());
+            System.out.println("Nombre: " + caso.getNombre());
+            System.out.println("Estado: " + caso.getEstado());
+            System.out.println("Fecha: " + caso.getFechaDesaparicion());
+            System.out.println("Provincia: " + caso.getProvincia());
+            System.out.println("Caracteristicas: " + caso.getCaracteristicas());
+            System.out.println("---------------------------------------");
+        }
+        LectorConsola.pausar(teclado, "Presione ENTER para continuar");
+    }
+
+    public static void buscarCasos(Scanner teclado, ModuloCasos casos, Usuario usuario){
 
         System.out.println("==== BUSCAR CASOS ====");
 
@@ -260,7 +290,11 @@ public class VistaCasos {
 
         ModuloCasos casosTmp = new ModuloCasos(casosEncontrados);
 
-        mostrarCasos(teclado, casosTmp);
+        if (PermisosTerminal.esCliente(usuario)) {
+            mostrarCasosCliente(teclado, casosTmp);
+        } else {
+            mostrarCasos(teclado, casosTmp);
+        }
 
     }
 
